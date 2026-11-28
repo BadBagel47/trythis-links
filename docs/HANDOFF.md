@@ -41,6 +41,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 _Inget._
 
 ## Läget nu
+- **2026-11-28–29: GitHub-kontot flaggades och är upplåst igen.** GitHubs automatiska spamskydd spärrade kontot, slumpade lösenordet och kopplade bort alla anslutna appar (Claude, Cloudflare, Codex, Copilot). Profil, repon och GitHub Pages svarade 404 utåt. Säkerhetsloggen visade inga tecken på intrång. Ägaren bytte lösenord och fick kontot granskat (ärende 5072714). 2026-11-29: kontot syns igen, repot oförändrat, sidan fungerar, Claude ansluten igen. Kvar: ägaren ansluter Cloudflare på nytt för trythis.one.
 - Sidan har 19 länkar i fem grupper: Space, Science & curiosities, Animals & good news, Tools & design, Game making. Kort med riktiga bilder (utom Poly Pizza, som blockerar hämtning), sökruta och gruppfilter.
 - Bilderna hämtas med `tools/fetch-images.py` (kör den när nya länkar läggs till) och sparas i `assets/images/`.
 - Publicerad på GitHub Pages (F-006): https://badbagel47.github.io/trythis-links/ – varje push till `main` publiceras automatiskt.
