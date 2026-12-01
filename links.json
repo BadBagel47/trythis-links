@@ -177,6 +177,14 @@
       "note": "Adobe's free tool for rigging 3D characters and adding ready-made animations in minutes.",
       "color": "#6c7bff",
       "image": "assets/images/mixamo.webp"
+    },
+    {
+      "name": "OpenBot",
+      "url": "https://openbot.run/",
+      "group": "design",
+      "note": "A free desktop app that runs a team of AI agents on your own computer, using the AI plan you already have.",
+      "color": "#c4a3f5",
+      "image": "assets/images/openbot.webp"
     }
   ]
 }
