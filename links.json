@@ -185,6 +185,14 @@
       "note": "A free desktop app that runs a team of AI agents on your own computer, using the AI plan you already have.",
       "color": "#c4a3f5",
       "image": "assets/images/openbot.webp"
+    },
+    {
+      "name": "Tripo AI",
+      "url": "https://www.tripo3d.ai/",
+      "group": "games",
+      "note": "AI that turns text or an image into a textured 3D model in seconds, with free monthly credits.",
+      "color": "#f5c518",
+      "image": "assets/images/tripo-ai.webp"
     }
   ]
 }
