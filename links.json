@@ -193,6 +193,14 @@
       "note": "AI that turns text or an image into a textured 3D model in seconds, with free monthly credits.",
       "color": "#f5c518",
       "image": "assets/images/tripo-ai.webp"
+    },
+    {
+      "name": "OpenUI",
+      "url": "https://www.openui.com/",
+      "group": "design",
+      "note": "An open-source standard that lets AI apps and agents answer with interactive UI instead of just text.",
+      "color": "#9aa4ff",
+      "image": "assets/images/openui.webp"
     }
   ]
 }

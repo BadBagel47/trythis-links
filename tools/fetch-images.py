@@ -7,12 +7,16 @@ locally so visitors never contact the linked sites just by opening the page.
 
 Usage:  python3 tools/fetch-images.py            # only links without a picture
         python3 tools/fetch-images.py --force    # refetch all
-Needs:  Pillow (pip install pillow). Not published (tools/ is excluded).
+Needs:  Pillow (pip install pillow). SVG icons are rendered with Node + Playwright
+        (Chromium) when available. Not published (tools/ is excluded).
 """
+import base64
 import io
 import json
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -77,6 +81,30 @@ def pick_image(url):
     return None
 
 
+RENDER_SVG = r"""
+const { chromium } = require('playwright');
+(async () => {
+  const [svgPath, outPath, size] = process.argv.slice(2);
+  const svg = require('fs').readFileSync(svgPath, 'base64');
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: +size, height: +size } });
+  await p.setContent(`<body style="margin:0;display:grid;place-items:center;height:100vh">
+    <img src="data:image/svg+xml;base64,${svg}" style="width:78%;height:78%;object-fit:contain"></body>`);
+  await p.screenshot({ path: outPath, omitBackground: true });
+  await b.close();
+})();
+"""
+
+
+def render_svg(raw):
+    with tempfile.TemporaryDirectory() as tmp:
+        svg, png, js = (Path(tmp) / n for n in ("in.svg", "out.png", "render.cjs"))
+        svg.write_bytes(raw)
+        js.write_text(RENDER_SVG)
+        subprocess.run(["node", str(js), str(svg), str(png), str(SIZE)], check=True, timeout=60)
+        return Image.open(io.BytesIO(png.read_bytes()))
+
+
 def square(img):
     img = img.convert("RGBA")
     w, h = img.size
@@ -99,7 +127,7 @@ def main():
                 print(f"no picture found: {link['name']}")
                 continue
             _, raw = get(src)
-            pic = Image.open(io.BytesIO(raw))
+            pic = render_svg(raw) if raw.lstrip()[:200].lower().find(b"<svg") != -1 else Image.open(io.BytesIO(raw))
             if pic.format == "ICO":
                 pic = pic.ico.getimage(max(pic.ico.sizes()))
             img = square(pic)
