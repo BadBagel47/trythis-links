@@ -201,6 +201,15 @@
       "note": "An open-source standard that lets AI apps and agents answer with interactive UI instead of just text.",
       "color": "#9aa4ff",
       "image": "assets/images/openui.webp"
+    },
+    {
+      "name": "CyberChef",
+      "url": "https://gchq.github.io/CyberChef/",
+      "group": "design",
+      "note": "GCHQ's free \"Cyber Swiss Army Knife\": encode, decode, encrypt, hash and pick apart data right in your browser.",
+      "color": "#7fd35b",
+      "icon": "https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/cyberchef-128x128.png",
+      "image": "assets/images/cyberchef.webp"
     }
   ]
 }

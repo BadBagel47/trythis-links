@@ -5,6 +5,8 @@ YouTube channels get the channel avatar (og:image). Other sites get their app ic
 (apple-touch-icon, then the largest PNG icon, then og:image). Pictures are saved
 locally so visitors never contact the linked sites just by opening the page.
 
+A link may set "icon" to a picture URL to use instead (for sites that block automated visits).
+
 Usage:  python3 tools/fetch-images.py            # only links without a picture
         python3 tools/fetch-images.py --force    # refetch all
 Needs:  Pillow (pip install pillow). SVG icons are rendered with Node + Playwright
@@ -122,7 +124,7 @@ def main():
         if link.get("image") and not force:
             continue
         try:
-            src = pick_image(link["url"])
+            src = link.get("icon") or pick_image(link["url"])  # "icon": optional override when the site blocks us
             if not src:
                 print(f"no picture found: {link['name']}")
                 continue
