@@ -1,0 +1,40 @@
+# Quick-save form (F-003). The bookmark on save.html opens this form pre-filled.
+# Only issues opened by the repository owner are processed (see .github/workflows/add-link.yml).
+# Keep the Group options in sync with the group names in links.json.
+name: Add link
+description: Add a link to the link page
+title: "Add link: "
+labels: ["add-link"]
+body:
+  - type: input
+    id: link_url
+    attributes:
+      label: Link URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: link_name
+    attributes:
+      label: Name
+      description: As it should appear on the card.
+    validations:
+      required: true
+  - type: dropdown
+    id: link_group
+    attributes:
+      label: Group
+      options:
+        - Space
+        - Science & curiosities
+        - Animals & good news
+        - Comedy
+        - Tools & design
+        - Game making
+    validations:
+      required: true
+  - type: textarea
+    id: link_note
+    attributes:
+      label: Card text
+      description: One short sentence in English. Pre-filled with the site's own description; edit it if you like.

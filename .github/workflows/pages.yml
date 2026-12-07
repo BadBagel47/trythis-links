@@ -30,7 +30,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html links.json _site/
+          cp index.html save.html links.json _site/
           cp -r assets _site/
           touch _site/.nojekyll
 

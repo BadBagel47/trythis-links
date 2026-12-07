@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#050b18" />
+    <title>Quick save</title>
+    <style>
+      /* Quick-save bookmark for the link page (F-003). Not linked from the page itself. */
+      @font-face {
+        font-family: Inter;
+        src: url("assets/fonts/inter-latin-wght-normal-5.3.0.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root { color-scheme: dark; --page: #050b18; --ink: #e3e5ec; --muted: #a3a9ba; --line: rgb(255 255 255 / 10%); --focus: #9be4ee; }
+      * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+      :focus:not(:focus-visible) { outline: none; }
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+      body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      main { max-width: 640px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) max(5vw, 16px) 48px; }
+      a { color: var(--ink); text-underline-offset: 3px; }
+      h1 { margin: 0 0 10px; font-size: clamp(32px, 6vw, 44px); line-height: 1.05; letter-spacing: -0.02em; }
+      h2 { margin: 36px 0 8px; font-size: 20px; }
+      p, li { color: #c9cdd8; }
+      ol { padding-left: 1.3em; }
+      .bookmarklet {
+        display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin: 8px 0;
+        padding: 0 20px; border-radius: 999px; background: #9be4ee; color: #050b18;
+        font-weight: 800; text-decoration: none; cursor: grab;
+      }
+      .bookmarklet:active { transform: scale(0.97); cursor: grabbing; }
+      textarea {
+        width: 100%; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+        background: rgb(255 255 255 / 5%); color: var(--ink); font: 13px/1.4 ui-monospace, monospace;
+      }
+      textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+      button {
+        min-height: 44px; margin-top: 10px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px;
+        background: rgb(255 255 255 / 6%); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+      }
+      button:active { transform: scale(0.96); }
+      .hint { color: var(--muted); font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="./">← Back to the links</a></p>
+      <h1>Quick save</h1>
+      <p>A bookmark that sends the page you are on to the link list. It opens a pre-filled form on GitHub; pick a group, check the text and submit. The link appears on the page a minute or two later.</p>
+      <p class="hint">Only submissions from the owner's GitHub account are added. Anyone else's are ignored.</p>
+
+      <h2>On a computer</h2>
+      <p>Drag this button to your bookmarks bar:</p>
+      <a class="bookmarklet" id="bm" href="#">+ Save to trythis links</a>
+      <p class="hint">Then, on a page you like, click the bookmark.</p>
+
+      <h2>On a phone</h2>
+      <ol>
+        <li>Bookmark any page.</li>
+        <li>Edit that bookmark: name it <strong>Save to trythis links</strong> and replace its address with the code below.</li>
+        <li>On a page you like, open your bookmarks and tap it.</li>
+      </ol>
+      <textarea id="code" readonly aria-label="Bookmark code"></textarea>
+      <button type="button" id="copy">Copy code</button>
+      <span class="hint" id="copied" role="status"></span>
+    </main>
+
+    <script>
+      {
+        // Runs on the page being saved. Kept readable here and turned into a bookmark address below.
+        const save = () => {
+          const meta = (n) => {
+            const el = document.querySelector(`meta[property="${n}"],meta[name="${n}"]`);
+            return el ? el.content.trim() : "";
+          };
+          const name = (meta("og:title") || document.title).replace(/\s+-\s+YouTube$/, "").trim().slice(0, 60);
+          const note = (meta("og:description") || meta("description")).replace(/\s+/g, " ").trim().slice(0, 300);
+          const q = new URLSearchParams({
+            template: "add-link.yml",
+            title: "Add link: " + name,
+            link_url: location.href.split("#")[0],
+            link_name: name,
+            link_note: note,
+          });
+          window.open("https://github.com/BadBagel47/trythis-links/issues/new?" + q, "_blank");
+        };
+        const code = "javascript:" + encodeURIComponent("(" + save.toString() + ")()");
+        document.getElementById("bm").href = code;
+        document.getElementById("bm").addEventListener("click", (e) => {
+          e.preventDefault();
+          document.getElementById("copied").textContent = " Drag the button to your bookmarks bar instead of clicking it.";
+        });
+        document.getElementById("code").value = code;
+        document.getElementById("copy").addEventListener("click", async () => {
+          const out = document.getElementById("copied");
+          try {
+            await navigator.clipboard.writeText(code);
+            out.textContent = " Copied.";
+          } catch {
+            document.getElementById("code").select();
+            out.textContent = " Select the code and copy it by hand.";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

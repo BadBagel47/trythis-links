@@ -45,6 +45,8 @@ _Inget._
 - **2026-11-28–29: GitHub-kontot flaggades och är upplåst igen.** GitHubs automatiska spamskydd spärrade kontot, slumpade lösenordet och kopplade bort alla anslutna appar (Claude, Cloudflare, Codex, Copilot). Profil, repon och GitHub Pages svarade 404 utåt. Säkerhetsloggen visade inga tecken på intrång. Ägaren bytte lösenord och fick kontot granskat (ärende 5072714). 2026-11-29: kontot syns igen, repot oförändrat, sidan fungerar, Claude ansluten igen. Kvar: ägaren ansluter Cloudflare på nytt för trythis.one.
 - Sidan har 24 länkar i sex grupper: Space, Science & curiosities, Animals & good news, Comedy, Tools & design, Game making. Kort med riktiga bilder utom Poly Pizza (blockerar hämtning) och CrackerMilk (YouTube blockerat i miljön 2026-12-07), sökruta och gruppfilter.
 - Bilderna hämtas med `tools/fetch-images.py` (kör den när nya länkar läggs till) och sparas i `assets/images/`.
+- Snabbspara (F-003): bokmärket på https://badbagel47.github.io/trythis-links/save.html öppnar ett förifyllt GitHub-ärende; ägarens ärenden läggs in och publiceras automatiskt.
+- Senaste videon (F-005): uppdateras var sjätte timme av en GitHub Action, som också hämtar saknade kortbilder.
 - Publicerad på GitHub Pages (F-006): https://badbagel47.github.io/trythis-links/ – varje push till `main` publiceras automatiskt.
 
 ## Nästa steg
@@ -54,6 +56,7 @@ _Inget._
 ## Senaste ändringar
 | Datum | Agent | Vad |
 |---|---|---|
+| 2026-12-07 | Claude | F-003 snabbspara-bokmärke och F-005 senaste videon per kanal. |
 | 2026-12-07 | Claude | F-010: gruppen Comedy med CrackerMilk. Sedan 11-27 även OpenBot, Tripo AI, OpenUI och CyberChef enligt regeln om direkt tillägg. |
 | 2026-11-27 | Claude | F-007–F-009: tio nya länkar, grupperna Animals & good news och Game making, Design & web heter nu Tools & design. Projektregel om direkt tillägg godkänd. |
 | 2026-11-26 | Claude | F-001, F-004: nio länkar i tre grupper med riktiga bilder. F-006: GitHub Pages-workflow. |

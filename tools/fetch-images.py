@@ -107,6 +107,19 @@ def render_svg(raw):
         return Image.open(io.BytesIO(png.read_bytes()))
 
 
+def accent(img):
+    """A card colour from the picture: the average of its most colourful pixels, lifted for a dark page."""
+    import colorsys
+    px = [p for p in img.convert("RGBA").resize((32, 32)).getdata() if p[3] > 128]
+    if not px:
+        return "#9be4ee"
+    scored = sorted(px, key=lambda p: max(p[:3]) - min(p[:3]), reverse=True)[: max(1, len(px) // 4)]
+    r, g, b = (sum(p[i] for p in scored) / len(scored) / 255 for i in range(3))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    r, g, b = colorsys.hls_to_rgb(h, min(max(l, 0.6), 0.72), min(s, 0.85) if s > 0.12 else 0.0)
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+
 def square(img):
     img = img.convert("RGBA")
     w, h = img.size
@@ -136,6 +149,7 @@ def main():
             rel = f"assets/images/{slug(link['name'])}.webp"
             img.save(ROOT / rel, "WEBP", quality=86, method=6)
             link["image"] = rel
+            link.setdefault("color", accent(img))
             changed = True
             print(f"ok: {link['name']} <- {src}")
         except Exception as e:  # keep going; the page falls back to initials

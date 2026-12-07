@@ -1,0 +1,68 @@
+# Quick-save (F-003): an "Add link" issue opened by the repository owner adds the link
+# to links.json, fetches its picture, commits to main, publishes the page and closes the issue.
+# Issues from anyone else are ignored.
+name: Add link from issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: links-json
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      (contains(github.event.issue.labels.*.name, 'add-link') || startsWith(github.event.issue.title, 'Add link:'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
+      - id: add
+        name: Add the link
+        run: python3 tools/add-link-from-issue.py "$GITHUB_EVENT_PATH"
+
+      - name: Fetch picture
+        if: steps.add.outputs.added == 'true'
+        run: python3 tools/fetch-images.py
+
+      - name: Commit and publish
+        if: steps.add.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINK_NAME: ${{ steps.add.outputs.name }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.json assets
+          git commit -m "Add $LINK_NAME via quick-save (F-003, closes #$ISSUE)"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+          # Pushes made with GITHUB_TOKEN do not start other workflows, so start publishing explicitly.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main
+
+      - name: Reply and close
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.add.outputs.message || 'Something went wrong; see the workflow run.' }}
+          ADDED: ${{ steps.add.outputs.added }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "${{ job.status }}" != "success" ]; then MESSAGE="Something went wrong; see $RUN_URL"; ADDED=false; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body="$MESSAGE"
+          if [ "$ADDED" = "true" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$ISSUE" -f state=closed -f state_reason=completed
+          fi

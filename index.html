@@ -197,8 +197,41 @@
         transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
       }
       .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 55%, transparent); background-color: rgb(255 255 255 / 6%); }
-      .card:active { transform: translateY(0) scale(0.985); }
-      .card:focus-visible { outline-color: var(--c); }
+      .card:has(.card-main:active) { transform: translateY(0) scale(0.985); }
+
+      /* The main link covers the whole card; the latest-video link sits above it */
+      .card-main { display: flex; flex-direction: column; gap: 14px; flex: 1; color: inherit; text-decoration: none; }
+      .card-main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+      .card-main:focus-visible { outline: none; }
+      .card-main:focus-visible::after { outline: 2px solid var(--c); outline-offset: 3px; }
+
+      .latest {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px;
+        border-radius: 12px;
+        background: rgb(255 255 255 / 5%);
+        color: inherit;
+        text-decoration: none;
+        transition: background-color 0.15s, transform 0.1s;
+      }
+      .latest:hover { background: color-mix(in srgb, var(--c) 16%, rgb(255 255 255 / 4%)); }
+      .latest:active { transform: scale(0.98); }
+      .latest img { flex: none; width: 96px; height: 54px; border-radius: 8px; object-fit: cover; background: rgb(255 255 255 / 6%); }
+      .latest-text { display: grid; gap: 2px; }
+      .latest-text small { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .latest-title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 14.5px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
 
       .top { display: flex; align-items: center; gap: 14px; }
 
@@ -269,7 +302,7 @@
       .card { animation: rise 0.45s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
 
       @media (prefers-reduced-motion: reduce) {
-        .card, .card .go svg, .chip { animation: none; transition: none; }
+        .card, .card .go svg, .chip, .latest { animation: none; transition: none; }
         .card:hover { transform: none; }
       }
 
@@ -369,24 +402,50 @@
         let data = { groups: [], links: [] };
         let active = "all";
 
+        const ago = (iso) => {
+          const t = Date.parse(iso || "");
+          if (!t) return "";
+          const days = Math.floor((Date.now() - t) / 86400000);
+          if (days < 1) return "today";
+          if (days === 1) return "yesterday";
+          if (days < 14) return `${days} days ago`;
+          if (days < 60) return `${Math.floor(days / 7)} weeks ago`;
+          if (days < 730) return `${Math.floor(days / 30)} months ago`;
+          return `${Math.floor(days / 365)} years ago`;
+        };
+
+        const latest = (l) => {
+          const v = l.latest;
+          if (!v || !/^[\w-]{11}$/.test(v.id || "")) return "";
+          const when = ago(v.published);
+          return `<a class="latest" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener noreferrer"
+              aria-label="Latest video from ${esc(l.name)}: ${esc(v.title)} (opens in a new tab)">
+            <img src="${esc(v.image)}" alt="" loading="lazy" width="96" height="54">
+            <span class="latest-text"><small>Latest video${when ? " · " + esc(when) : ""}</small><span class="latest-title">${esc(v.title)}</span></span>
+          </a>`;
+        };
+
         const card = (l, i) => {
           const idx = data.links.indexOf(l);
           const p = platformOf(l.url);
           const avatar = l.image
             ? `<img src="${esc(l.image)}" alt="" loading="lazy" width="60" height="60">`
             : esc(initials(l.name));
-          return `<a class="card" data-idx="${idx}" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer"
-              style="--c:${safeColor(l.color)};--i:${i}" aria-label="${esc(l.name)} on ${esc(p.label)} (opens in a new tab)">
-            <div class="top">
-              <div class="avatar" aria-hidden="true">${avatar}</div>
-              <div class="who"><h3>${esc(l.name)}</h3><small>${esc(handleOf(l.url))}</small></div>
-            </div>
-            <p class="note">${esc(l.note)}</p>
-            <div class="meta">
+          return `<article class="card" data-idx="${idx}" style="--c:${safeColor(l.color)};--i:${i}">
+            <a class="card-main" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer"
+                aria-label="${esc(l.name)} on ${esc(p.label)} (opens in a new tab)">
+              <div class="top">
+                <div class="avatar" aria-hidden="true">${avatar}</div>
+                <div class="who"><h3>${esc(l.name)}</h3><small>${esc(handleOf(l.url))}</small></div>
+              </div>
+              <p class="note">${esc(l.note)}</p>
+            </a>
+            ${latest(l)}
+            <div class="meta" aria-hidden="true">
               <span class="platform">${ICONS[p.key]}${esc(p.label)}</span>
               <span class="go">Visit ${ICONS.arrow}</span>
             </div>
-          </a>`;
+          </article>`;
         };
 
         const render = () => {
@@ -418,7 +477,7 @@
             let visible = 0;
             for (const c of shelf.querySelectorAll(".card")) {
               const l = data.links[Number(c.dataset.idx)] || {};
-              const hay = [l.name, l.note, l.url, handleOf(l.url)].join(" ").toLowerCase();
+              const hay = [l.name, l.note, l.url, handleOf(l.url), l.latest && l.latest.title].join(" ").toLowerCase();
               const ok = groupOk && (!term || hay.includes(term));
               c.hidden = !ok;
               if (ok) visible++;

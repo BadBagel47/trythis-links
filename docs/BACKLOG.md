@@ -5,11 +5,7 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-Prioriterat för: lättare påfyllning, sedan levande innehåll
-- **A** – standardmodell, medelnivå – Snabbspara-knapp
-  - F-003 – Bokmärkesknapp som lägger till sidan du står på i listan
-- **B** – standardmodell, medelnivå – Senaste videon per kanal
-  - F-005 – Visa senaste videons bild och titel på kanalkorten, uppdateras automatiskt
+_Inga körningar att föreslå just nu._
 
 Parkerat: F-002 (publicering på links.trythis.one)
 
@@ -22,13 +18,14 @@ Parkerat: F-002 (publicering på links.trythis.one)
 - **Frågor (2026-11-26):**
   - Vilken underdomän? Rekommendation: `links.trythis.one`.
 
+## Klart
+
 ### F-003 Snabbspara-knapp (bokmärke)
-- **Pågår:** 2026-12-07 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Prioritet:** Medel
 - **Vad:** Ett bokmärke i ägarens webbläsare som, när man står på t.ex. en YouTube-kanal, öppnar ett förifyllt formulär på GitHub (länk, namn, välj grupp). En GitHub Action lägger in länken i listfilen och sidan publiceras. Kräver troligen en engångsåtgärd om agenten inte får skapa workflow-filer.
+- **Klar:** 2026-12-07. Bokmärket finns på `save.html`; formuläret är `.github/ISSUE_TEMPLATE/add-link.yml` och automatiken `.github/workflows/add-link.yml` (bara ägarens ärenden). Kortets färg tas från bilden om ingen anges. Inte provad av ägaren än.
 
 ### F-005 Senaste videon per kanal
-- **Pågår:** 2026-12-07 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Prioritet:** Låg
 - **Vad:** YouTubes öppna flöde per kanal (ingen API-nyckel) läses av en schemalagd GitHub Action som uppdaterar senaste videons bild och titel. Ingen inbäddad spelare, så inga kakor från YouTube.
 - **Utredning (2026-11-26):**
@@ -38,8 +35,7 @@ Parkerat: F-002 (publicering på links.trythis.one)
   - Flödet svarar ibland med fel; behåll då senast kända video.
   - Miniatyrbilden laddas ner och sparas på sidan, så att besökarna inte kontaktar Google.
   - Rättat 2026-11-26: Tom Scott är tillbaka sedan mars 2026 med en veckoserie ("Tom Scott: England", först på Nebula, en vecka senare på YouTube), så flödet ger färska videor.
-
-## Klart
+- **Klar:** 2026-12-07. `.github/workflows/latest-videos.yml` var sjätte timme, `tools/fetch-latest-videos.py`. Kortet visar miniatyr, titel och ålder; klick på raden öppnar videon. Fyller också i saknade kortbilder.
 
 ### F-010 Ny kanal: CrackerMilk (ny grupp)
 - **Prioritet:** Medel
