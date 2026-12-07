@@ -10,6 +10,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - **Projektspråk:** inte bestämt. Standard enligt agentreglerna är engelska för nya projekt (samma som trythis.one). Arbetsdokumenten skrivs på svenska.
 - **Publicering:** GitHub Pages via `.github/workflows/pages.yml`, automatiskt vid push till `main` (F-006, beslut 2026-11-26). Cloudflare och underdomänen är parkerade (F-002).
 - **Miljöns begränsningar (2026-11-26, molnsession):**
+  - 2026-12-07: nätverket släpper inte längre igenom YouTube eller `*.github.io`, så kanalbilder kan inte hämtas och den publicerade sidan kan inte kontrolleras härifrån. Publiceringens status går att läsa med `gh api repos/BadBagel47/trythis-links/actions/runs`. En push startade en gång ingen publicering; den kan startas manuellt med `gh api -X POST repos/BadBagel47/trythis-links/actions/workflows/pages.yml/dispatches -f ref=main`.
   - `trythis.one` nås inte från miljön (proxy 403), så agenten kan inte kontrollera den publicerade sidan.
   - Repot `BadBagel47/trythis.one` gick att läsa (för design och publiceringssätt). Läsåtkomst till `BadBagel47/trythis-infra` nekades.
   - Agenten har ingen åtkomst till Cloudflare (DNS, Workers).
