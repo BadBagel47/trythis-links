@@ -38,7 +38,14 @@
       "group": "space",
       "note": "Rocket launches and spaceflight explained in real depth, from engines to orbits.",
       "color": "#ff8a3d",
-      "image": "assets/images/everyday-astronaut.webp"
+      "image": "assets/images/everyday-astronaut.webp",
+      "channel_id": "UC6uKrU_WqJ1R2HMTY3LIx5Q",
+      "latest": {
+        "id": "TsjE6C8BlRw",
+        "title": "Mirrors In Space Sounds Like A Bad Idea... Right?",
+        "published": "2026-12-04T18:00:35+00:00",
+        "image": "assets/videos/everyday-astronaut.webp?v=TsjE6C8BlRw"
+      }
     },
     {
       "name": "Astrum",
@@ -46,7 +53,14 @@
       "group": "space",
       "note": "Cinematic tours of planets, moons and the strangest places in the universe.",
       "color": "#8b7dff",
-      "image": "assets/images/astrum.webp"
+      "image": "assets/images/astrum.webp",
+      "channel_id": "UC-9b7aDP6ZN0coj9-xFnrtw",
+      "latest": {
+        "id": "O7_YUh7aiOk",
+        "title": "This Quantum Theory Sounded Impossible. We Just Proved It.",
+        "published": "2026-12-02T17:09:51+00:00",
+        "image": "assets/videos/astrum.webp?v=O7_YUh7aiOk"
+      }
     },
     {
       "name": "Joe Scott",
@@ -54,7 +68,14 @@
       "group": "science",
       "note": "Curious deep dives into science, space and the future, with a dry sense of humour.",
       "color": "#35c6c0",
-      "image": "assets/images/joe-scott.webp"
+      "image": "assets/images/joe-scott.webp",
+      "channel_id": "UC-2YHgc363EdcusLIBbgxzg",
+      "latest": {
+        "id": "tAp4lX0E0TY",
+        "title": "The Darién Gap: The Deadliest Jungle On Earth",
+        "published": "2026-12-07T16:40:59+00:00",
+        "image": "assets/videos/joe-scott.webp?v=tAp4lX0E0TY"
+      }
     },
     {
       "name": "Tom Scott",
@@ -62,7 +83,14 @@
       "group": "science",
       "note": "Short videos about amazing places and odd facts, now back with a weekly road trip through England.",
       "color": "#ff5d6c",
-      "image": "assets/images/tom-scott.webp"
+      "image": "assets/images/tom-scott.webp",
+      "channel_id": "UCBa659QWEk1AI4Tg--mrJ2A",
+      "latest": {
+        "id": "smdGqiV2oyk",
+        "title": "My two worst fears, in one place.",
+        "published": "2026-12-07T16:00:10+00:00",
+        "image": "assets/videos/tom-scott.webp?v=smdGqiV2oyk"
+      }
     },
     {
       "name": "Astrum Earth",
@@ -70,7 +98,14 @@
       "group": "science",
       "note": "Our own planet's extremes: geology, wild places and natural phenomena.",
       "color": "#4cc38a",
-      "image": "assets/images/astrum-earth.webp"
+      "image": "assets/images/astrum-earth.webp",
+      "channel_id": "UCWBtLCE-BnzZx3DneqDiXWQ",
+      "latest": {
+        "id": "OESJ1Ov8lE4",
+        "title": "Scientists Scanned the Pyramids and Found Something Surprising",
+        "published": "2026-12-07T17:00:12+00:00",
+        "image": "assets/videos/astrum-earth.webp?v=OESJ1Ov8lE4"
+      }
     },
     {
       "name": "Material Design",
@@ -110,7 +145,14 @@
       "group": "animals",
       "note": "Cozy animal stories and good news, a calm break from the headlines.",
       "color": "#ff8fbf",
-      "image": "assets/images/that-good-news-girl.webp"
+      "image": "assets/images/that-good-news-girl.webp",
+      "channel_id": "UCwOd93UOsr_Qk_S6sQycVBw",
+      "latest": {
+        "id": "ZPDVfOsvcuQ",
+        "title": "Cold, Wet Baby Raccoon Gets Rescued Just in Time!",
+        "published": "2025-06-29T15:00:52+00:00",
+        "image": "assets/videos/that-good-news-girl.webp?v=ZPDVfOsvcuQ"
+      }
     },
     {
       "name": "GeoBeats Animals",
@@ -118,7 +160,14 @@
       "group": "animals",
       "note": "Short, uplifting stories about people going out of their way to help animals.",
       "color": "#f2b84b",
-      "image": "assets/images/geobeats-animals.webp"
+      "image": "assets/images/geobeats-animals.webp",
+      "channel_id": "UC7_VH_kj0aD9vhuHmFheUYQ",
+      "latest": {
+        "id": "dRAfK2cQy-o",
+        "title": "Dog shows up at woman's door after her dog passes",
+        "published": "2026-12-05T22:43:07+00:00",
+        "image": "assets/videos/geobeats-animals.webp?v=dRAfK2cQy-o"
+      }
     },
     {
       "name": "The Dodo",
@@ -126,7 +175,14 @@
       "group": "animals",
       "note": "Heartwarming animal rescues and friendships, from one of the biggest animal channels on YouTube.",
       "color": "#5ab0ff",
-      "image": "assets/images/the-dodo.webp"
+      "image": "assets/images/the-dodo.webp",
+      "channel_id": "UCINb0wqPz-A0dV9nARjJlOQ",
+      "latest": {
+        "id": "Eac_f_JTnCI",
+        "title": "Starving Dog Found Tied To A Tree Needs Little Sweaters To Stay Warm | The Dodo",
+        "published": "2026-12-07T18:00:28+00:00",
+        "image": "assets/videos/the-dodo.webp?v=Eac_f_JTnCI"
+      }
     },
     {
       "name": "Excalidraw",
@@ -221,7 +277,15 @@
       "url": "https://www.youtube.com/@CrackerMilk/videos",
       "group": "comedy",
       "note": "Absurd Australian sketch comedy from Brisbane, with new short sketches every week.",
-      "color": "#ffd23f"
+      "color": "#ffd23f",
+      "channel_id": "UCMn-zv1SE-2y6vyewscfFqw",
+      "latest": {
+        "id": "m7I1kup21hw",
+        "title": "Best of CrackerMilk Shorts | Part 6",
+        "published": "2026-11-15T14:00:19+00:00",
+        "image": "assets/videos/crackermilk.webp?v=m7I1kup21hw"
+      },
+      "image": "assets/images/crackermilk.webp"
     }
   ]
 }
