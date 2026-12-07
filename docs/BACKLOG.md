@@ -23,10 +23,12 @@ Parkerat: F-002 (publicering på links.trythis.one)
   - Vilken underdomän? Rekommendation: `links.trythis.one`.
 
 ### F-003 Snabbspara-knapp (bokmärke)
+- **Pågår:** 2026-12-07 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Prioritet:** Medel
 - **Vad:** Ett bokmärke i ägarens webbläsare som, när man står på t.ex. en YouTube-kanal, öppnar ett förifyllt formulär på GitHub (länk, namn, välj grupp). En GitHub Action lägger in länken i listfilen och sidan publiceras. Kräver troligen en engångsåtgärd om agenten inte får skapa workflow-filer.
 
 ### F-005 Senaste videon per kanal
+- **Pågår:** 2026-12-07 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Prioritet:** Låg
 - **Vad:** YouTubes öppna flöde per kanal (ingen API-nyckel) läses av en schemalagd GitHub Action som uppdaterar senaste videons bild och titel. Ingen inbäddad spelare, så inga kakor från YouTube.
 - **Utredning (2026-11-26):**
