@@ -16,6 +16,11 @@
       "description": "Kind people, lucky animals and stories that lift your mood."
     },
     {
+      "id": "comedy",
+      "name": "Comedy",
+      "description": "Sketches and silliness for when you need a laugh."
+    },
+    {
       "id": "design",
       "name": "Tools & design",
       "description": "Tools and references for making things, from sketches to voices."
@@ -210,6 +215,13 @@
       "color": "#7fd35b",
       "icon": "https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/cyberchef-128x128.png",
       "image": "assets/images/cyberchef.webp"
+    },
+    {
+      "name": "CrackerMilk",
+      "url": "https://www.youtube.com/@CrackerMilk/videos",
+      "group": "comedy",
+      "note": "Absurd Australian sketch comedy from Brisbane, with new short sketches every week.",
+      "color": "#ffd23f"
     }
   ]
 }

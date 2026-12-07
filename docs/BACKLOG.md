@@ -5,12 +5,10 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-Prioriterat för: nytt innehåll först, sedan lättare påfyllning och levande innehåll
-- **A** – standardmodell, låg nivå – Ny grupp Comedy
-  - F-010 – Lägg till CrackerMilk i en ny grupp "Comedy"
-- **B** – standardmodell, medelnivå – Snabbspara-knapp
+Prioriterat för: lättare påfyllning, sedan levande innehåll
+- **A** – standardmodell, medelnivå – Snabbspara-knapp
   - F-003 – Bokmärkesknapp som lägger till sidan du står på i listan
-- **C** – standardmodell, medelnivå – Senaste videon per kanal
+- **B** – standardmodell, medelnivå – Senaste videon per kanal
   - F-005 – Visa senaste videons bild och titel på kanalkorten, uppdateras automatiskt
 
 Parkerat: F-002 (publicering på links.trythis.one)
@@ -39,14 +37,14 @@ Parkerat: F-002 (publicering på links.trythis.one)
   - Miniatyrbilden laddas ner och sparas på sidan, så att besökarna inte kontaktar Google.
   - Rättat 2026-11-26: Tom Scott är tillbaka sedan mars 2026 med en veckoserie ("Tom Scott: England", först på Nebula, en vecka senare på YouTube), så flödet ger färska videor.
 
+## Klart
+
 ### F-010 Ny kanal: CrackerMilk (ny grupp)
-- **Pågår:** 2026-12-07 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Prioritet:** Medel
 - **Vad:** Lägg till https://www.youtube.com/@CrackerMilk (ägaren 2026-12-07). Australisk sketchkomedi från Brisbane, cirka 2 miljoner prenumeranter, nya korta sketcher varje vecka (enligt webbsökning; YouTube nås inte från miljön 2026-12-07). Passar ingen befintlig grupp.
 - **Förslag:** ny grupp "Comedy" (id `comedy`, "Sketches and silliness for when you need a laugh.") och korttexten "Absurd Australian sketch comedy from Brisbane, with new short sketches every week."
 - **Bild:** kanalbilden kan inte hämtas så länge YouTube är blockerat i miljöns nätverk; kortet visar initialer tills dess.
-
-## Klart
+- **Klar:** 2026-12-07. Kanalbild saknas än (YouTube blockerat i miljön); kör `tools/fetch-images.py` när YouTube nås.
 
 ### F-007 Nya kanaler: djur och goda nyheter
 - **Prioritet:** Medel
