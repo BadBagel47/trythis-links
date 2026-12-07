@@ -40,6 +40,7 @@ Parkerat: F-002 (publicering på links.trythis.one)
   - Rättat 2026-11-26: Tom Scott är tillbaka sedan mars 2026 med en veckoserie ("Tom Scott: England", först på Nebula, en vecka senare på YouTube), så flödet ger färska videor.
 
 ### F-010 Ny kanal: CrackerMilk (ny grupp)
+- **Pågår:** 2026-12-07 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Prioritet:** Medel
 - **Vad:** Lägg till https://www.youtube.com/@CrackerMilk (ägaren 2026-12-07). Australisk sketchkomedi från Brisbane, cirka 2 miljoner prenumeranter, nya korta sketcher varje vecka (enligt webbsökning; YouTube nås inte från miljön 2026-12-07). Passar ingen befintlig grupp.
 - **Förslag:** ny grupp "Comedy" (id `comedy`, "Sketches and silliness for when you need a laugh.") och korttexten "Absurd Australian sketch comedy from Brisbane, with new short sketches every week."
