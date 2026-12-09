@@ -286,6 +286,14 @@
         "image": "assets/videos/crackermilk.webp?v=m7I1kup21hw"
       },
       "image": "assets/images/crackermilk.webp"
+    },
+    {
+      "name": "PixelLab",
+      "url": "https://www.pixellab.ai/",
+      "group": "games",
+      "note": "AI pixel art for games: animated characters, sprite sheets and environments, in the browser or as an Aseprite plugin.",
+      "image": "assets/images/pixellab.webp",
+      "color": "#9dcd65"
     }
   ]
 }

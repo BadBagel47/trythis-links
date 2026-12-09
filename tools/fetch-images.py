@@ -110,7 +110,9 @@ def render_svg(raw):
 def accent(img):
     """A card colour from the picture: the average of its most colourful pixels, lifted for a dark page."""
     import colorsys
-    px = [p for p in img.convert("RGBA").resize((32, 32)).getdata() if p[3] > 128]
+    small = img.convert("RGBA").resize((32, 32))
+    pixels = small.get_flattened_data() if hasattr(small, "get_flattened_data") else small.getdata()
+    px = [p for p in pixels if p[3] > 128]
     if not px:
         return "#9be4ee"
     scored = sorted(px, key=lambda p: max(p[:3]) - min(p[:3]), reverse=True)[: max(1, len(px) // 4)]
