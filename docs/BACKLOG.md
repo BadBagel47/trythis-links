@@ -5,7 +5,28 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-_Inga körningar att föreslå just nu._
+Prioriterat för: synliga fel först, sedan det största visuella lyftet, sist finputs
+- **A** – stark modell, medelnivå – Filterfält, sök och navigering
+  - B-011 – Filterfältet blir en rad som går att svepa, med solid bakgrund; ryms på mobil
+  - B-012 – Val av grupp scrollar till gruppen och inget hamnar under filterfältet
+  - B-013 – Sökning letar i alla grupper och säger till om träffar finns utanför vald grupp
+  - B-014 – Fokusmarkering ligger aldrig under filterfältet och ser likadan ut överallt
+- **B** – designmodell (Fable), hög nivå – Visuellt lyft – väntar på svar
+  - F-015 – Riktigt sidhuvud med egen identitet i trythis.one-stil, antal länkar och senast uppdaterad
+  - F-016 – Tydligare grupprubriker med egen accent, antal och mer luft
+  - F-017 – Korten får sin egen färg på riktigt, med glöd vid hovring
+  - F-018 – Olika kort för videokanaler (miniatyr överst) och verktyg (kompakt rad med fyrkantig ikon)
+  - F-019 – Upprepade raden "YouTube … Visit" tas bort, pil i hörnet i stället
+  - F-020 – Senaste video-raden får plats på breda skärmar och döljs när videon är äldre än ett halvår
+  - F-021 – Inga ensamma kort med stora tomrum: små grupper delar rad eller fler kolumner på breda skärmar
+  - B-022 – Kortens intoning tar högst en tredjedels sekund
+  - B-023 – Verktygsikoner visas enhetligt (rätt beskärning och marginal)
+- **C** – standardmodell, medelnivå – Grundläggande finputs
+  - F-024 – Favicon, delningsbild och bättre sidtitel
+  - B-025 – Tydligare tomt läge vid sökning, med förslag
+  - B-026 – Kanter på sökfält och knappar får tillräcklig kontrast
+  - B-027 – Skärmläsare får "Space, 2 länkar" i stället för "Space 2"; reducerad rörelse stänger av alla tryckanimationer
+  - B-029 – Poly Pizza får en riktig bild via ikonadress
 
 Parkerat: F-002 (publicering på links.trythis.one)
 
@@ -17,6 +38,86 @@ Parkerat: F-002 (publicering på links.trythis.one)
 - **Vad:** Publicera sidan på Cloudflare Workers (static assets) som trythis.one, med `.assetsignore` så att dokumentation och verktyg inte publiceras. Ägaren gör en engångsåtgärd hos Cloudflare: koppla repot och lägga till underdomänen.
 - **Frågor (2026-11-26):**
   - Vilken underdomän? Rekommendation: `links.trythis.one`.
+
+### Designgranskning 2026-12-09
+Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbilder i 1440, 1024, 768, 390 och 320 px, tangentbord, sök, filter). Kontrollerat: filterfältet är 176 px högt på dator och 280 px på mobil; sökning med vald grupp ger noll träffar fast träffar finns; ingen favicon eller delningsbild.
+
+### B-011 Filterfältet är för högt och genomskinligt i nederkant
+- **Prioritet:** Hög
+- **Vad:** 176 px på dator, 280 px på mobil (en tredjedel av skärmen), 45 % i liggande läge. Gradienten släpper igenom kort och rubriker. Gör grupperna till en svepbar rad med tonad kant, solid bakgrund och hårfin linje; på mobil är bara grupperna klistrade (mål ≤ 64 px).
+
+### B-012 Val av grupp tar en inte till gruppen
+- **Prioritet:** Hög
+- **Vad:** Vald grupp långt ner på sidan lämnar en mitt i listan med första raden under filterfältet. Scrolla till listans början vid gruppbyte; `scroll-margin-top`.
+
+### B-013 Sök och gruppfilter krockar
+- **Prioritet:** Hög
+- **Vad:** Med Comedy vald ger "astr" "No links match" trots tre träffar i andra grupper. "Clear search" återställer gruppen i tysthet. Sök i alla grupper eller visa "inga i Comedy – sök i alla".
+
+### B-014 Fokus hamnar under filterfältet och fokusringen varierar
+- **Prioritet:** Medel
+- **Vad:** `scroll-padding-top` efter filterfältets höjd. Fokusringen tar kortets färg (21st.dev 4,4:1, Excalidraw 4,2:1) medan videoraden har cyan; använd samma tydliga ring överallt.
+
+### F-015 Sidhuvud med identitet
+- **Prioritet:** Medel
+- **Vad:** I dag en enkel rubrik och grå text på nästan svart bakgrund; diset syns knappt. Lekfullare, i trythis.one-stil: tydligare dis eller stjärnfält, ett accentord i rubriken, rad med antal länkar och senast uppdaterad.
+
+### F-016 Tydligare grupprubriker
+- **Prioritet:** Medel
+- **Vad:** Accent per grupp (liten symbol eller färg), antal, 56–64 px luft ovanför; klistrade grupprubriker på mobil.
+
+### F-017 Kortens färg syns för lite
+- **Prioritet:** Medel
+- **Vad:** Kanten har cirka 1,25:1 mot bakgrunden, så alla kort ser marinblå ut. Starkare ton och kant, accentglöd vid hovring.
+
+### F-018 Olika korttyper för videor och verktyg
+- **Prioritet:** Medel
+- **Vad:** Kanalkort med senaste videons miniatyr överst i 16:9; verktyg som kompakt rad med fyrkantig, rundad ikon. 16 av 25 länkar är verktyg.
+
+### F-019 Ta bort den upprepade raden "YouTube … Visit"
+- **Prioritet:** Låg
+- **Vad:** Upprepas 25 gånger och tar cirka 50 px per kort. Plattformsikonen flyttas till handtagsraden, pilen visas i hörnet vid hovring/fokus.
+
+### F-020 Senaste video-raden: plats och ålder
+- **Prioritet:** Medel
+- **Vad:** Kapas på 1440 px ("Sounds Like A Bad…"). Etiketten ovanför titeln, mindre miniatyr eller tre rader. Dölj eller märk om när videon är äldre än cirka sex månader (That Good News Girl visar "17 months ago").
+
+### F-021 Ensamma kort och tomrum
+- **Prioritet:** Medel
+- **Vad:** Space har 2 kort i 3 kolumner, Comedy 1, PixelLab står ensam, The Dodo ensam på 768 px. Låt små grupper dela rad eller använd 4 kolumner för verktyg på breda skärmar.
+
+### B-022 Intoningen är långsam
+- **Prioritet:** Låg
+- **Vad:** 60 ms mellan 25 kort gör att sista kortet börjar efter 1,44 s. Max cirka 300 ms totalt, eller om per grupp.
+
+### B-023 Verktygsikoner ser olika ut
+- **Prioritet:** Låg
+- **Vad:** Vissa fyller cirkeln, vissa ligger på vitt med marginal (Refero, ElevenLabs), vissa beskärs. Enhetlig ruta med marginal; vissa ikoner är uppskalade och suddiga (t.ex. Tripo 48 px).
+
+### F-024 Favicon, delningsbild och sidtitel
+- **Prioritet:** Medel
+- **Vad:** Inga ikoner eller `og:`-taggar; fliken heter "Try this links". Förslag: "Things worth your time – trythis.one", egen ikon och delningsbild, lokalt.
+
+### B-025 Tomt läge vid sökning
+- **Prioritet:** Låg
+- **Vad:** Streckad kant syns knappt och rutan går ihop med sidfoten. Marginal under och förslag på grupper.
+
+### B-026 Kontrast på kanter
+- **Prioritet:** Låg
+- **Vad:** Sökfältets och knapparnas kanter har 1,26:1 (3:1 väntas). Platshållartext och antal på vald knapp ligger precis på gränsen.
+
+### B-027 Skärmläsare och reducerad rörelse
+- **Prioritet:** Låg
+- **Vad:** Gruppknapparna läses som "Space 2"; ge `aria-label` "Space, 2 links". Vid reducerad rörelse skalar `.chip:active` och `.latest:active` fortfarande.
+
+### B-029 Poly Pizza saknar bild
+- **Prioritet:** Låg
+- **Vad:** Enda kortet med initialer. Sajten blockerar automatiska anrop; använd `icon`-fältet med en officiell ikonadress.
+
+### D-030 Produktidéer från designgranskningen (ägarens beslut)
+- **Prioritet:** Låg
+- **Status:** Idéer, väntar på ägaren
+- **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
 ## Klart
 
