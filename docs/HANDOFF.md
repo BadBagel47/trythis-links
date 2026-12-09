@@ -28,6 +28,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - `.assetsignore`: det Cloudflare inte ska publicera (används först när F-002 tas upp igen)
 
 ## Beslut
+- **2026-12-09:** Designlyft enligt rekommendationerna: kanalkort med senaste videons bild överst i stort format (F-018); sidhuvud med stjärnfält och färgaccenter i trythis.one-anda men lugnare (F-015); raden med senaste video döljs när videon är äldre än ett halvår (F-020). Ägarens "Kör alla rek".
 - **2026-11-27:** Projektregel godkänd: länkar som ägaren skickar i chatten läggs in och publiceras direkt när de passar en befintlig grupp. Nya grupper och större ändringar går via körförslag. Står i `AGENTS.md`.
 - **2026-11-26:** Sidan ligger på GitHub Pages medan den utvecklas. trythis.one och underdomänen ignoreras tills vidare (F-002 parkerad). Ägarens besked.
 - **2026-11-26:** Sidan är en länksamling med grupper av länkar, inte en "länk i bio"-sida. Först YouTube-kanaler, senare andra platser. Det är tips på saker ägaren gillar som kan intressera alla, utan profil eller annat som knyter sidan till ägaren personligen. Den ska vara snygg och strukturerad, inte bara rena länkar (ägarens besked).
