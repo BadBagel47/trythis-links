@@ -75,12 +75,28 @@ def latest_video(cid):
     return None
 
 
+THUMB_W = 640  # cards show the thumbnail up to ~460 px wide, so 640 stays sharp on most screens
+
+
 def save_thumb(video, name):
-    raw = get(f"https://i.ytimg.com/vi/{video['id']}/mqdefault.jpg")
-    img = Image.open(io.BytesIO(raw)).convert("RGB").resize((320, 180), Image.LANCZOS)
+    img = None
+    # sd/hq are 4:3 with black bars; crop the middle 16:9. mq is already 16:9 but only 320 px wide.
+    for size in ("sddefault", "hqdefault", "mqdefault"):
+        try:
+            img = Image.open(io.BytesIO(get(f"https://i.ytimg.com/vi/{video['id']}/{size}.jpg"))).convert("RGB")
+            break
+        except Exception:
+            continue
+    if img is None:
+        raise ValueError("no thumbnail")
+    w, h = img.size
+    if h * 16 > w * 9:  # taller than 16:9: crop to the centre
+        ch = w * 9 // 16
+        img = img.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
+    img = img.resize((THUMB_W, THUMB_W * 9 // 16), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
     rel = f"assets/videos/{slug(name)}.webp"
-    img.save(ROOT / rel, "WEBP", quality=80, method=6)
+    img.save(ROOT / rel, "WEBP", quality=74, method=6)
     return f"{rel}?v={video['id']}"  # new query string per video, so browsers drop the old picture
 
 
@@ -98,10 +114,12 @@ def main():
             if not video:
                 print(f"no video: {link['name']}")
                 continue
-            if (link.get("latest") or {}).get("id") == video["id"]:
+            old = link.get("latest") or {}
+            if old.get("id") == video["id"] and old.get("w") == THUMB_W:
                 print(f"unchanged: {link['name']}")
                 continue
             video["image"] = save_thumb(video, link["name"])
+            video["w"] = THUMB_W
             link["latest"] = video
             changed = True
             print(f"new: {link['name']}: {video['title']}")

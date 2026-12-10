@@ -42,71 +42,6 @@ Parkerat: F-002 (publicering på links.trythis.one)
 ### Designgranskning 2026-12-09
 Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbilder i 1440, 1024, 768, 390 och 320 px, tangentbord, sök, filter). Kontrollerat: filterfältet är 176 px högt på dator och 280 px på mobil; sökning med vald grupp ger noll träffar fast träffar finns; ingen favicon eller delningsbild.
 
-### B-011 Filterfältet är för högt och genomskinligt i nederkant
-- **Prioritet:** Hög
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** 176 px på dator, 280 px på mobil (en tredjedel av skärmen), 45 % i liggande läge. Gradienten släpper igenom kort och rubriker. Gör grupperna till en svepbar rad med tonad kant, solid bakgrund och hårfin linje; på mobil är bara grupperna klistrade (mål ≤ 64 px).
-
-### B-012 Val av grupp tar en inte till gruppen
-- **Prioritet:** Hög
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Vald grupp långt ner på sidan lämnar en mitt i listan med första raden under filterfältet. Scrolla till listans början vid gruppbyte; `scroll-margin-top`.
-
-### B-013 Sök och gruppfilter krockar
-- **Prioritet:** Hög
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Med Comedy vald ger "astr" "No links match" trots tre träffar i andra grupper. "Clear search" återställer gruppen i tysthet. Sök i alla grupper eller visa "inga i Comedy – sök i alla".
-
-### B-014 Fokus hamnar under filterfältet och fokusringen varierar
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** `scroll-padding-top` efter filterfältets höjd. Fokusringen tar kortets färg (21st.dev 4,4:1, Excalidraw 4,2:1) medan videoraden har cyan; använd samma tydliga ring överallt.
-
-### F-015 Sidhuvud med identitet
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** I dag en enkel rubrik och grå text på nästan svart bakgrund; diset syns knappt. Lekfullare, i trythis.one-stil: tydligare dis eller stjärnfält, ett accentord i rubriken, rad med antal länkar och senast uppdaterad.
-
-### F-016 Tydligare grupprubriker
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Accent per grupp (liten symbol eller färg), antal, 56–64 px luft ovanför; klistrade grupprubriker på mobil.
-
-### F-017 Kortens färg syns för lite
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Kanten har cirka 1,25:1 mot bakgrunden, så alla kort ser marinblå ut. Starkare ton och kant, accentglöd vid hovring.
-
-### F-018 Olika korttyper för videor och verktyg
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Kanalkort med senaste videons miniatyr överst i 16:9; verktyg som kompakt rad med fyrkantig, rundad ikon. 16 av 25 länkar är verktyg.
-
-### F-019 Ta bort den upprepade raden "YouTube … Visit"
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Upprepas 25 gånger och tar cirka 50 px per kort. Plattformsikonen flyttas till handtagsraden, pilen visas i hörnet vid hovring/fokus.
-
-### F-020 Senaste video-raden: plats och ålder
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Kapas på 1440 px ("Sounds Like A Bad…"). Etiketten ovanför titeln, mindre miniatyr eller tre rader. Dölj eller märk om när videon är äldre än cirka sex månader (That Good News Girl visar "17 months ago").
-
-### F-021 Ensamma kort och tomrum
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Space har 2 kort i 3 kolumner, Comedy 1, PixelLab står ensam, The Dodo ensam på 768 px. Låt små grupper dela rad eller använd 4 kolumner för verktyg på breda skärmar.
-
-### B-022 Intoningen är långsam
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** 60 ms mellan 25 kort gör att sista kortet börjar efter 1,44 s. Max cirka 300 ms totalt, eller om per grupp.
-
-### B-023 Verktygsikoner ser olika ut
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Vissa fyller cirkeln, vissa ligger på vitt med marginal (Refero, ElevenLabs), vissa beskärs. Enhetlig ruta med marginal; vissa ikoner är uppskalade och suddiga (t.ex. Tripo 48 px).
-
 ### F-024 Favicon, delningsbild och sidtitel
 - **Prioritet:** Medel
 - **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
@@ -138,6 +73,71 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
 ## Klart
+
+### B-011 Filterfältet är för högt och genomskinligt i nederkant
+- **Prioritet:** Hög
+- **Vad:** 176 px på dator, 280 px på mobil (en tredjedel av skärmen), 45 % i liggande läge. Gradienten släpper igenom kort och rubriker. Gör grupperna till en svepbar rad med tonad kant, solid bakgrund och hårfin linje; på mobil är bara grupperna klistrade (mål ≤ 64 px).
+- **Klar:** 2026-12-10. En svepbar rad, 65 px på alla bredder; genomskinlig i vila, nästan ogenomskinlig med lätt oskärpa när den sitter fast.
+
+### B-012 Val av grupp tar en inte till gruppen
+- **Prioritet:** Hög
+- **Vad:** Vald grupp långt ner på sidan lämnar en mitt i listan med första raden under filterfältet. Scrolla till listans början vid gruppbyte; `scroll-margin-top`.
+- **Klar:** 2026-12-10. Gruppval scrollar till listans början; vald grupp syns alltid i raden.
+
+### B-013 Sök och gruppfilter krockar
+- **Prioritet:** Hög
+- **Vad:** Med Comedy vald ger "astr" "No links match" trots tre träffar i andra grupper. "Clear search" återställer gruppen i tysthet. Sök i alla grupper eller visa "inga i Comedy – sök i alla".
+- **Klar:** 2026-12-10. Visar "Nothing in X matches…, but N links in other groups do" med knappen "Search all groups"; "Clear search" behåller gruppen; "/" fokuserar sökrutan.
+
+### B-014 Fokus hamnar under filterfältet och fokusringen varierar
+- **Prioritet:** Medel
+- **Vad:** `scroll-padding-top` efter filterfältets höjd. Fokusringen tar kortets färg (21st.dev 4,4:1, Excalidraw 4,2:1) medan videoraden har cyan; använd samma tydliga ring överallt.
+- **Klar:** 2026-12-10. `scroll-padding-top` följer fältets höjd; samma cyan fokusring överallt.
+
+### F-015 Sidhuvud med identitet
+- **Prioritet:** Medel
+- **Vad:** I dag en enkel rubrik och grå text på nästan svart bakgrund; diset syns knappt. Lekfullare, i trythis.one-stil: tydligare dis eller stjärnfält, ett accentord i rubriken, rad med antal länkar och senast uppdaterad.
+- **Klar:** 2026-12-10. Stjärnfält (seedat, statiskt), dis, två banor med planeter, accentfärg på "your time", rad med antal länkar och senast uppdaterad. Gjort av Fable.
+
+### F-016 Tydligare grupprubriker
+- **Prioritet:** Medel
+- **Vad:** Accent per grupp (liten symbol eller färg), antal, 56–64 px luft ovanför; klistrade grupprubriker på mobil.
+- **Klar:** 2026-12-10. Färg och symbol per grupp (även på knapparna), antal, 60 px luft. Gjort av Fable.
+
+### F-017 Kortens färg syns för lite
+- **Prioritet:** Medel
+- **Vad:** Kanten har cirka 1,25:1 mot bakgrunden, så alla kort ser marinblå ut. Starkare ton och kant, accentglöd vid hovring.
+- **Klar:** 2026-12-10. Starkare färgton och kant, glöd vid hovring; sämsta textkontrast 5,16:1. Gjort av Fable.
+
+### F-018 Olika korttyper för videor och verktyg
+- **Prioritet:** Medel
+- **Vad:** Kanalkort med senaste videons miniatyr överst i 16:9; verktyg som kompakt rad med fyrkantig, rundad ikon. 16 av 25 länkar är verktyg.
+- **Klar:** 2026-12-10. Kanaler med färsk video har 16:9-miniatyr överst; övriga som kompakta kort med fyrkantig ikon. Miniatyrerna hämtas nu i 640 px. Gjort av Fable.
+
+### F-019 Ta bort den upprepade raden "YouTube … Visit"
+- **Prioritet:** Låg
+- **Vad:** Upprepas 25 gånger och tar cirka 50 px per kort. Plattformsikonen flyttas till handtagsraden, pilen visas i hörnet vid hovring/fokus.
+- **Klar:** 2026-12-10. Raden borttagen; plattform i handtagsraden, pil i hörnet vid hovring/fokus. Gjort av Fable.
+
+### F-020 Senaste video-raden: plats och ålder
+- **Prioritet:** Medel
+- **Vad:** Kapas på 1440 px ("Sounds Like A Bad…"). Etiketten ovanför titeln, mindre miniatyr eller tre rader. Dölj eller märk om när videon är äldre än cirka sex månader (That Good News Girl visar "17 months ago").
+- **Klar:** 2026-12-10. Titeln får fyra rader; videor äldre än 182 dagar döljs. Gjort av Fable.
+
+### F-021 Ensamma kort och tomrum
+- **Prioritet:** Medel
+- **Vad:** Space har 2 kort i 3 kolumner, Comedy 1, PixelLab står ensam, The Dodo ensam på 768 px. Låt små grupper dela rad eller använd 4 kolumner för verktyg på breda skärmar.
+- **Klar:** 2026-12-10. Korten fyller raden; ett kort i bred plats läggs ut på bredden. Gjort av Fable.
+
+### B-022 Intoningen är långsam
+- **Prioritet:** Låg
+- **Vad:** 60 ms mellan 25 kort gör att sista kortet börjar efter 1,44 s. Max cirka 300 ms totalt, eller om per grupp.
+- **Klar:** 2026-12-10. Intoning per grupp, högst 270 ms, av vid reducerad rörelse. Gjort av Fable.
+
+### B-023 Verktygsikoner ser olika ut
+- **Prioritet:** Låg
+- **Vad:** Vissa fyller cirkeln, vissa ligger på vitt med marginal (Refero, ElevenLabs), vissa beskärs. Enhetlig ruta med marginal; vissa ikoner är uppskalade och suddiga (t.ex. Tripo 48 px).
+- **Klar:** 2026-12-10. Verktygsikoner på en vit rundad ruta med jämn marginal; kanalbilder runda. Gjort av Fable.
 
 ### F-003 Snabbspara-knapp (bokmärke)
 - **Prioritet:** Medel
