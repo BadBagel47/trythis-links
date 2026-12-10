@@ -5,29 +5,10 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-Prioriterat för: synliga fel först, sedan det största visuella lyftet, sist finputs
-- **A** – stark modell, medelnivå – Filterfält, sök och navigering
-  - B-011 – Filterfältet blir en rad som går att svepa, med solid bakgrund; ryms på mobil
-  - B-012 – Val av grupp scrollar till gruppen och inget hamnar under filterfältet
-  - B-013 – Sökning letar i alla grupper och säger till om träffar finns utanför vald grupp
-  - B-014 – Fokusmarkering ligger aldrig under filterfältet och ser likadan ut överallt
-- **B** – designmodell (Fable), hög nivå – Visuellt lyft – väntar på svar
-  - F-015 – Riktigt sidhuvud med egen identitet i trythis.one-stil, antal länkar och senast uppdaterad
-  - F-016 – Tydligare grupprubriker med egen accent, antal och mer luft
-  - F-017 – Korten får sin egen färg på riktigt, med glöd vid hovring
-  - F-018 – Olika kort för videokanaler (miniatyr överst) och verktyg (kompakt rad med fyrkantig ikon)
-  - F-019 – Upprepade raden "YouTube … Visit" tas bort, pil i hörnet i stället
-  - F-020 – Senaste video-raden får plats på breda skärmar och döljs när videon är äldre än ett halvår
-  - F-021 – Inga ensamma kort med stora tomrum: små grupper delar rad eller fler kolumner på breda skärmar
-  - B-022 – Kortens intoning tar högst en tredjedels sekund
-  - B-023 – Verktygsikoner visas enhetligt (rätt beskärning och marginal)
-- **C** – standardmodell, medelnivå – Grundläggande finputs
-  - F-024 – Favicon, delningsbild och bättre sidtitel
-  - B-025 – Tydligare tomt läge vid sökning, med förslag
-  - B-026 – Kanter på sökfält och knappar får tillräcklig kontrast
-  - B-027 – Skärmläsare får "Space, 2 länkar" i stället för "Space 2"; reducerad rörelse stänger av alla tryckanimationer
-  - B-029 – Poly Pizza får en riktig bild via ikonadress
+- **A** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
+  - B-029 – Poly Pizza får en riktig bild (behöver ikonfil eller nätverksåtkomst)
 
+Idéer att ta ställning till: D-030 (produktidéer från designgranskningen).
 Parkerat: F-002 (publicering på links.trythis.one)
 
 ## Öppet
@@ -42,29 +23,9 @@ Parkerat: F-002 (publicering på links.trythis.one)
 ### Designgranskning 2026-12-09
 Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbilder i 1440, 1024, 768, 390 och 320 px, tangentbord, sök, filter). Kontrollerat: filterfältet är 176 px högt på dator och 280 px på mobil; sökning med vald grupp ger noll träffar fast träffar finns; ingen favicon eller delningsbild.
 
-### F-024 Favicon, delningsbild och sidtitel
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Inga ikoner eller `og:`-taggar; fliken heter "Try this links". Förslag: "Things worth your time – trythis.one", egen ikon och delningsbild, lokalt.
-
-### B-025 Tomt läge vid sökning
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Streckad kant syns knappt och rutan går ihop med sidfoten. Marginal under och förslag på grupper.
-
-### B-026 Kontrast på kanter
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Sökfältets och knapparnas kanter har 1,26:1 (3:1 väntas). Platshållartext och antal på vald knapp ligger precis på gränsen.
-
-### B-027 Skärmläsare och reducerad rörelse
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Gruppknapparna läses som "Space 2"; ge `aria-label` "Space, 2 links". Vid reducerad rörelse skalar `.chip:active` och `.latest:active` fortfarande.
-
 ### B-029 Poly Pizza saknar bild
 - **Prioritet:** Låg
-- **Pågår:** 2026-12-09 (Claude, gren `claude/laughing-keller-0r00gv`)
+- **Status:** Väntar 2026-12-10 – sajten och dess ikonfiler blockerar molnmiljön (403); att hämta via en ikontjänst stoppades av behörighetsskyddet. Behöver en ikonadress eller bildfil från ägaren, eller att poly.pizza tillåts i nätverket.
 - **Vad:** Enda kortet med initialer. Sajten blockerar automatiska anrop; använd `icon`-fältet med en officiell ikonadress.
 
 ### D-030 Produktidéer från designgranskningen (ägarens beslut)
@@ -73,6 +34,26 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
 ## Klart
+
+### F-024 Favicon, delningsbild och sidtitel
+- **Prioritet:** Medel
+- **Vad:** Inga ikoner eller `og:`-taggar; fliken heter "Try this links". Förslag: "Things worth your time – trythis.one", egen ikon och delningsbild, lokalt.
+- **Klar:** 2026-12-10. Flikikon (`favicon.svg/.ico`, `apple-touch-icon.png`) i trythis.one-stil, delningsbild `og-image.jpg` (skärmbild av sidan), titeln "Things worth your time – trythis.one". Adresserna i `og:`-taggarna pekar på GitHub Pages och måste ändras om sidan flyttar (F-002).
+
+### B-025 Tomt läge vid sökning
+- **Prioritet:** Låg
+- **Vad:** Streckad kant syns knappt och rutan går ihop med sidfoten. Marginal under och förslag på grupper.
+- **Klar:** 2026-12-10. Tydligare streckad ram, luft mot sidfoten, och knappar för att bläddra i en grupp när sökningen inte hittar något.
+
+### B-026 Kontrast på kanter
+- **Prioritet:** Låg
+- **Vad:** Sökfältets och knapparnas kanter har 1,26:1 (3:1 väntas). Platshållartext och antal på vald knapp ligger precis på gränsen.
+- **Klar:** 2026-12-10. Sökfältets kant cirka 3:1, knappkanter starkare.
+
+### B-027 Skärmläsare och reducerad rörelse
+- **Prioritet:** Låg
+- **Vad:** Gruppknapparna läses som "Space 2"; ge `aria-label` "Space, 2 links". Vid reducerad rörelse skalar `.chip:active` och `.latest:active` fortfarande.
+- **Klar:** 2026-12-10. Gruppknapparna läses "Space, 2 links"; vid reducerad rörelse ingen skalning, i stället ljusare/mörkare tryckläge.
 
 ### B-011 Filterfältet är för högt och genomskinligt i nederkant
 - **Prioritet:** Hög

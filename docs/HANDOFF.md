@@ -48,6 +48,7 @@ _Inget._
 - Bilderna hämtas med `tools/fetch-images.py` (kör den när nya länkar läggs till) och sparas i `assets/images/`.
 - Snabbspara (F-003): bokmärket på https://badbagel47.github.io/trythis-links/save.html öppnar ett förifyllt GitHub-ärende; ägarens ärenden läggs in och publiceras automatiskt.
 - Senaste videon (F-005): uppdateras var sjätte timme av en GitHub Action, som också hämtar saknade kortbilder.
+- Designlyft 2026-12-09–10 (B-011–B-027, F-015–F-024): sidhuvud med stjärnfält, färg och symbol per grupp, videokort med miniatyr överst, kompakta verktygskort, svepbar gruppremsa, bättre sök, flikikon och delningsbild. Det visuella lyftet (F-015–F-021, B-022, B-023) gjordes av designmodellen Fable och granskades/justerades av Claude.
 - Publicerad på GitHub Pages (F-006): https://badbagel47.github.io/trythis-links/ – varje push till `main` publiceras automatiskt.
 
 ## Nästa steg
@@ -57,6 +58,7 @@ _Inget._
 ## Senaste ändringar
 | Datum | Agent | Vad |
 |---|---|---|
+| 2026-12-10 | Claude + Fable | Designlyft: B-011–B-027, F-015–F-024. B-029 väntar (Poly Pizza blockerar). |
 | 2026-12-07 | Claude | F-003 snabbspara-bokmärke och F-005 senaste videon per kanal. |
 | 2026-12-07 | Claude | F-010: gruppen Comedy med CrackerMilk. Sedan 11-27 även OpenBot, Tripo AI, OpenUI och CyberChef enligt regeln om direkt tillägg. |
 | 2026-11-27 | Claude | F-007–F-009: tio nya länkar, grupperna Animals & good news och Game making, Design & web heter nu Tools & design. Projektregel om direkt tillägg godkänd. |

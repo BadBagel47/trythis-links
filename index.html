@@ -4,8 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050b18" />
-    <meta name="description" content="Hand-picked channels and links worth your time." />
-    <title>Try this links</title>
+    <meta name="description" content="A hand-picked list of YouTube channels and web tools worth your time: space, science, animals, comedy, design and game making." />
+    <title>Things worth your time – trythis.one</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="trythis.one" />
+    <meta property="og:title" content="Things worth your time" />
+    <meta property="og:description" content="A hand-picked list of YouTube channels and web tools worth your time." />
+    <meta property="og:url" content="https://badbagel47.github.io/trythis-links/" />
+    <meta property="og:image" content="https://badbagel47.github.io/trythis-links/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The link page: a starry header reading Things worth your time, above cards for YouTube channels and web tools." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal-5.3.0.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       /* VOICE everyday: a calm, hand-picked shelf of recommendations, sibling of trythis.one
@@ -192,7 +205,7 @@
         width: 100%;
         height: 48px;
         padding: 0 44px 0 44px;
-        border: 1px solid rgb(255 255 255 / 14%);
+        border: 1px solid rgb(255 255 255 / 34%);
         border-radius: 14px;
         background: rgb(10 17 34 / 72%);
         color: var(--ink);
@@ -261,7 +274,7 @@
         gap: 8px;
         height: 44px;
         padding: 0 16px;
-        border: 1px solid var(--line);
+        border: 1px solid rgb(255 255 255 / 22%);
         border-radius: 999px;
         background: var(--panel);
         color: var(--ink);
@@ -496,14 +509,17 @@
       }
 
       /* ---------- Empty state, footer ---------- */
-      .empty { margin-top: 48px; padding: 32px 20px; border: 1px dashed rgb(255 255 255 / 16%); border-radius: 20px; text-align: center; color: var(--muted); }
+      .empty { margin: 48px 0 64px; padding: 32px 20px; border: 1px dashed rgb(255 255 255 / 30%); border-radius: 20px; text-align: center; color: var(--muted); }
       .empty[hidden], .empty button[hidden] { display: none; }
       .empty p { margin: 0 0 14px; }
+      .empty-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+      .empty-groups[hidden] { display: none; }
+      .empty-groups p { width: 100%; margin: 0 0 4px; font-size: 14px; }
       .empty button {
         min-height: 44px;
         margin: 4px;
         padding: 0 18px;
-        border: 1px solid var(--line);
+        border: 1px solid rgb(255 255 255 / 22%);
         border-radius: 999px;
         background: var(--panel);
         color: var(--ink);
@@ -604,6 +620,7 @@
         <p id="empty-text">No links match your search.</p>
         <button type="button" id="all-groups" hidden>Search all groups</button>
         <button type="button" id="clear">Clear search</button>
+        <div class="empty-groups" id="empty-groups" hidden><p>Or browse a group:</p></div>
       </div>
     </div>
 
@@ -718,6 +735,7 @@
         const emptyText = document.getElementById("empty-text");
         const allGroups = document.getElementById("all-groups");
         const clearBtn = document.getElementById("clear");
+        const emptyGroups = document.getElementById("empty-groups");
         const status = document.getElementById("status");
         const stats = document.getElementById("stats");
         const controls = document.querySelector(".controls");
@@ -836,6 +854,11 @@
             .filter((g) => count(g.id) > 0)
             .map((g) => chip(g, count(g.id)))
             .join("");
+          // Group shortcuts for the empty search state
+          emptyGroups.insertAdjacentHTML("beforeend", data.groups
+            .filter((g) => count(g.id) > 0)
+            .map((g) => `<button type="button" data-id="${esc(g.id)}">${esc(g.name)}</button>`)
+            .join(""));
           renderStats();
           filter();
         };
@@ -888,6 +911,7 @@
           empty.hidden = shown > 0;
           allGroups.hidden = !elsewhere;
           clearBtn.hidden = !term;
+          emptyGroups.hidden = !(term && !elsewhere);
           if (!shown) {
             emptyText.textContent = elsewhere
               ? `Nothing in ${groupName} matches “${q.value.trim()}”, but ${plural(elsewhere, "link")} in other groups ${elsewhere === 1 ? "does" : "do"}.`
@@ -926,6 +950,12 @@
           q.focus();
         });
         allGroups.addEventListener("click", () => setGroup("all"));
+        emptyGroups.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-id]");
+          if (!b) return;
+          q.value = "";
+          setGroup(b.dataset.id);
+        });
         // "/" jumps to the search box, as on many sites
         document.addEventListener("keydown", (e) => {
           if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) {

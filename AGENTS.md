@@ -11,11 +11,12 @@ A structured link page: hand-picked channels and sites in groups. During develop
 - `links.json`: all groups and links; the page renders from it. Add links here.
 - `assets/fonts/`: Inter, bundled locally with its OFL licence
 - `assets/images/`: card pictures. After adding links, run `python3 tools/fetch-images.py` (needs Pillow) to fetch them.
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og-image.jpg`: icons and share image (the share image is a screenshot of the page; retake it after big visual changes). The `og:` URLs point at GitHub Pages and must change if the page moves (F-002).
 - `save.html`: the quick-save bookmark page (F-003), published but not linked from the page
 - `tools/`: development tools, never published (`fetch-images.py`, `fetch-latest-videos.py`, `add-link-from-issue.py`)
 - `.github/ISSUE_TEMPLATE/add-link.yml` + `.github/workflows/add-link.yml`: quick-save. An "Add link" issue opened by the owner is added to `links.json` and published automatically. Keep the template's Group options in sync with the group names in `links.json`.
 - `.github/workflows/latest-videos.yml`: every six hours stores each YouTube channel's latest video (`latest` in `links.json`, thumbnails in `assets/videos/`) and fills in missing card pictures
-- `.github/workflows/pages.yml`: publishes only the site files (`index.html`, `save.html`, `links.json`, `assets/`) to GitHub Pages on every push to `main`; the two automations start it explicitly
+- `.github/workflows/pages.yml`: publishes only the site files (`index.html`, `save.html`, `links.json`, `assets/`, icons and share image) to GitHub Pages on every push to `main`; the two automations start it explicitly
 - `.assetsignore`: files Cloudflare must not publish (for later, F-002). Anything new that is not part of the site goes in it in the same commit.
 
 Note: the quick-save and latest-video workflows commit to `main` on their own, so fetch and merge `main` before changing `links.json`.
