@@ -44,7 +44,8 @@
         "id": "TsjE6C8BlRw",
         "title": "Mirrors In Space Sounds Like A Bad Idea... Right?",
         "published": "2026-12-04T18:00:35+00:00",
-        "image": "assets/videos/everyday-astronaut.webp?v=TsjE6C8BlRw"
+        "image": "assets/videos/everyday-astronaut.webp?v=TsjE6C8BlRw",
+        "w": 640
       }
     },
     {
@@ -59,7 +60,8 @@
         "id": "r56K-sqXgt4",
         "title": "The Underwater UFO Sightings the Military Can’t Explain",
         "published": "2026-12-09T17:00:24+00:00",
-        "image": "assets/videos/astrum.webp?v=r56K-sqXgt4"
+        "image": "assets/videos/astrum.webp?v=r56K-sqXgt4",
+        "w": 640
       }
     },
     {
@@ -74,7 +76,8 @@
         "id": "tAp4lX0E0TY",
         "title": "The Darién Gap: The Deadliest Jungle On Earth",
         "published": "2026-12-07T16:40:59+00:00",
-        "image": "assets/videos/joe-scott.webp?v=tAp4lX0E0TY"
+        "image": "assets/videos/joe-scott.webp?v=tAp4lX0E0TY",
+        "w": 640
       }
     },
     {
@@ -89,7 +92,8 @@
         "id": "smdGqiV2oyk",
         "title": "My two worst fears, in one place.",
         "published": "2026-12-07T16:00:10+00:00",
-        "image": "assets/videos/tom-scott.webp?v=smdGqiV2oyk"
+        "image": "assets/videos/tom-scott.webp?v=smdGqiV2oyk",
+        "w": 640
       }
     },
     {
@@ -102,9 +106,10 @@
       "channel_id": "UCWBtLCE-BnzZx3DneqDiXWQ",
       "latest": {
         "id": "OESJ1Ov8lE4",
-        "title": "Scientists Scanned the Pyramids and Found Something Surprising",
+        "title": "We Scanned the Pyramids and Found Something Extraordinary",
         "published": "2026-12-07T17:00:12+00:00",
-        "image": "assets/videos/astrum-earth.webp?v=OESJ1Ov8lE4"
+        "image": "assets/videos/astrum-earth.webp?v=OESJ1Ov8lE4",
+        "w": 640
       }
     },
     {
@@ -151,7 +156,8 @@
         "id": "ZPDVfOsvcuQ",
         "title": "Cold, Wet Baby Raccoon Gets Rescued Just in Time!",
         "published": "2025-06-29T15:00:52+00:00",
-        "image": "assets/videos/that-good-news-girl.webp?v=ZPDVfOsvcuQ"
+        "image": "assets/videos/that-good-news-girl.webp?v=ZPDVfOsvcuQ",
+        "w": 640
       }
     },
     {
@@ -166,7 +172,8 @@
         "id": "kHdDpF4vu04",
         "title": "Clingy cat learns unusual skill just to be with mom",
         "published": "2026-12-09T15:03:43+00:00",
-        "image": "assets/videos/geobeats-animals.webp?v=kHdDpF4vu04"
+        "image": "assets/videos/geobeats-animals.webp?v=kHdDpF4vu04",
+        "w": 640
       }
     },
     {
@@ -181,7 +188,8 @@
         "id": "iuRxwmFMRBg",
         "title": "13 Kittens Show Up In Amazon Boxes And Couple Takes Them All In | The Dodo",
         "published": "2026-12-09T22:00:29+00:00",
-        "image": "assets/videos/the-dodo.webp?v=iuRxwmFMRBg"
+        "image": "assets/videos/the-dodo.webp?v=iuRxwmFMRBg",
+        "w": 640
       }
     },
     {
@@ -283,7 +291,8 @@
         "id": "m7I1kup21hw",
         "title": "Best of CrackerMilk Shorts | Part 6",
         "published": "2026-11-15T14:00:19+00:00",
-        "image": "assets/videos/crackermilk.webp?v=m7I1kup21hw"
+        "image": "assets/videos/crackermilk.webp?v=m7I1kup21hw",
+        "w": 640
       },
       "image": "assets/images/crackermilk.webp"
     },
