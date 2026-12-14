@@ -3,7 +3,7 @@
 Läs den här först i varje ny session, oavsett agent. Skriv så att någon utan tillgång till chatten kan fortsätta.
 
 ## Agentregler och inventering
-- **Agentregler:** v1.14 (2026-11-18), inlästa 2026-11-26. Repot följde inte agentreglerna tidigare (det var tomt).
+- **Agentregler:** v1.17 (2026-12-14), anpassat 2026-12-14 (tidigare v1.14). Ändringar som kräver ägarens ja står under "Väntande anpassning".
 - **Inventory: 2026-11-26**
   - Repot var helt tomt: inga commits, inga grenar, inga PR och inga Issues. Ingen befintlig dokumentation, inget att anpassa.
   - Lagar och regler: inget ännu. Se över när innehållet är bestämt (t.ex. om sidan visar personuppgifter, bilder eller tredjepartstjänster).
@@ -28,19 +28,23 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - `.assetsignore`: det Cloudflare inte ska publicera (används först när F-002 tas upp igen)
 
 ## Beslut
+- **2026-12-14:** Egen design (WEB.md punkt 9): sidan har redan en etablerad egen design i trythis.one-anda och använder inte den delade grunddesignen. Ändringar av delad design hanteras av trythis-design-sessionen.
 - **2026-12-09:** Designlyft enligt rekommendationerna: kanalkort med senaste videons bild överst i stort format (F-018); sidhuvud med stjärnfält och färgaccenter i trythis.one-anda men lugnare (F-015); raden med senaste video döljs när videon är äldre än ett halvår (F-020). Ägarens "Kör alla rek".
 - **2026-11-27:** Projektregel godkänd: länkar som ägaren skickar i chatten läggs in och publiceras direkt när de passar en befintlig grupp. Nya grupper och större ändringar går via körförslag. Står i `AGENTS.md`.
 - **2026-11-26:** Sidan ligger på GitHub Pages medan den utvecklas. trythis.one och underdomänen ignoreras tills vidare (F-002 parkerad). Ägarens besked.
 - **2026-11-26:** Sidan är en länksamling med grupper av länkar, inte en "länk i bio"-sida. Först YouTube-kanaler, senare andra platser. Det är tips på saker ägaren gillar som kan intressera alla, utan profil eller annat som knyter sidan till ägaren personligen. Den ska vara snygg och strukturerad, inte bara rena länkar (ägarens besked).
 
 ## Engångsåtgärder
+- **Föreslagen 2026-12-14:** slå på CodeQL (kodskanning, standardinställning) för repot. Kontrollerat 2026-12-14: Dependabot-säkerhetsuppdateringar, hemlighetsskanning och push-skydd är på; CodeQL är inte uppsatt. Säkerhetslarm: 0 öppna Dependabot-larm; hemlighets- och kodskanningslarm går inte att läsa från molnmiljön.
 - **Klar 2026-11-26:** GitHub Pages med källa "GitHub Actions".
 - **Klar 2026-11-26:** ägaren öppnade molnmiljöns nätverk för YouTube och länkarnas sajter.
 - **Kommer att föreslås (F-002):** koppla repot till en Worker hos Cloudflare och lägg till underdomänen som egen domän, så att varje push till `main` publiceras automatiskt.
 - **Kan föreslås:** tillåt `trythis.one` (och underdomänen) i molnmiljöns nätverk, så att agenten kan kontrollera den publicerade sidan.
 
 ## Väntande anpassning
-_Inget._
+Från agentreglerna v1.15–v1.17 (2026-12-14), väntar på ägarens ja:
+- 1.1 Webbgrunder från WEB.md v1.16: hovring bara med mus, ingen textmarkering vid långt tryck på knappar, sökfältets Enter-tangent märkt "search", siffror med jämn bredd och tal ihop med sin enhet ("25&nbsp;links"), avstavning i brödtext.
+- 1.2 Fyllnadstext (v1.17): ta bort "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten (D-032).
 
 ## Läget nu
 - **2026-11-28–29: GitHub-kontot flaggades och är upplåst igen.** GitHubs automatiska spamskydd spärrade kontot, slumpade lösenordet och kopplade bort alla anslutna appar (Claude, Cloudflare, Codex, Copilot). Profil, repon och GitHub Pages svarade 404 utåt. Säkerhetsloggen visade inga tecken på intrång. Ägaren bytte lösenord och fick kontot granskat (ärende 5072714). 2026-11-29: kontot syns igen, repot oförändrat, sidan fungerar, Claude ansluten igen. Kvar: ägaren ansluter Cloudflare på nytt för trythis.one.

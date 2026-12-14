@@ -5,7 +5,10 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-- **A** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
+Prioriterat för: nytt innehåll först
+- **A** – standardmodell, låg nivå – Ny grupp Codes & puzzles
+  - F-031 – Ny grupp med CyberChef, Aperi'Solve och Geocaching Toolbox
+- **B** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
   - B-029 – Poly Pizza får en riktig bild (behöver ikonfil eller nätverksåtkomst)
 
 Idéer att ta ställning till: D-030 (produktidéer från designgranskningen).
@@ -16,6 +19,7 @@ Parkerat: F-002 (publicering på links.trythis.one)
 ### F-002 Publicering på underdomänen
 - **Prioritet:** Låg
 - **Status:** Parkerad 2026-11-26 – ägaren vill låta sidan ligga på GitHub Pages under arbetet (F-006).
+- **Obs (regler v1.15):** domäner, DNS och Cloudflare-konto hanteras av trythis-infra-sessionen. När F-002 tas upp: fråga trythis-infra först.
 - **Vad:** Publicera sidan på Cloudflare Workers (static assets) som trythis.one, med `.assetsignore` så att dokumentation och verktyg inte publiceras. Ägaren gör en engångsåtgärd hos Cloudflare: koppla repot och lägga till underdomänen.
 - **Frågor (2026-11-26):**
   - Vilken underdomän? Rekommendation: `links.trythis.one`.
@@ -32,6 +36,18 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Prioritet:** Låg
 - **Status:** Idéer, väntar på ägaren
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
+
+### F-031 Ny grupp för kod- och pusselverktyg
+- **Prioritet:** Medel
+- **Vad:** Ägaren skickade 2026-12-14 https://www.aperisolve.com/ och https://www.geocachingtoolbox.com/. De passar inte i någon grupp, och CyberChef ligger i dag lite fel i "Tools & design". Förslag: ny grupp "Codes & puzzles" (id `puzzles`, "Ciphers, hidden messages and tools for cracking them.") med:
+  - CyberChef (flyttas hit)
+  - Aperi'Solve: "Free online steganography analyser: pulls hidden layers, bits and files out of images with zsteg, steghide, binwalk and more."
+  - Geocaching Toolbox: "Ciphers, coordinate converters and other puzzle tools geocachers use, all in one box."
+- Grupplistan i snabbspara-formuläret uppdateras samtidigt.
+
+### D-032 Fyllnadstext på sidan
+- **Prioritet:** Låg
+- **Vad:** Enligt regeln om fyllnadstext (v1.17) förklarar "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten det självklara. Förslag: ta bort båda. Väntar på ägarens ja (anpassningspunkt 1.2).
 
 ## Klart
 
