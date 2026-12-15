@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Own icon for the TryHackMe room (the site's icon could not be fetched): a terminal with a captured flag -->
+  <rect x="4" y="10" width="56" height="44" rx="8" fill="#141c2f"/>
+  <rect x="4" y="10" width="56" height="10" rx="8" fill="#22304d"/>
+  <rect x="4" y="16" width="56" height="4" fill="#22304d"/>
+  <circle cx="12" cy="15" r="2" fill="#ff5f56"/>
+  <circle cx="19" cy="15" r="2" fill="#ffbd2e"/>
+  <circle cx="26" cy="15" r="2" fill="#27c93f"/>
+  <path d="M12 30l7 5-7 5" fill="none" stroke="#88cc14" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="23" y="38.5" width="11" height="3.2" rx="1.6" fill="#88cc14"/>
+  <path d="M42 26v20" stroke="#e3e5ec" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M43.3 27h11l-3 4 3 4h-11z" fill="#ff5a5f"/>
+</svg>

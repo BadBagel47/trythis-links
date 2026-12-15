@@ -350,6 +350,23 @@
       "note": "Leading cryptographers who review new attacks on encryption and advise on how to disclose and respond to them.",
       "image": "assets/images/cirg.webp",
       "color": "#999999"
+    },
+    {
+      "name": "TryHackMe: Offensive Security Intro",
+      "url": "https://tryhackme.com/room/offensivesecurityintro",
+      "group": "codes",
+      "note": "A free 15-minute beginner lab where you legally hack a pretend bank website to see how attackers think.",
+      "icon": "assets/own-icons/tryhackme-offensive-security-intro.svg",
+      "image": "assets/images/tryhackme-offensive-security-intro.webp",
+      "color": "#999999"
+    },
+    {
+      "name": "Cisco: Introduction to Cybersecurity",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US",
+      "group": "codes",
+      "note": "Cisco's free online course on cybersecurity basics: protecting your own digital life and the threats companies face.",
+      "image": "assets/images/cisco-introduction-to-cybersecurity.webp",
+      "color": "#b5b5b5"
     }
   ]
 }
