@@ -367,6 +367,14 @@
       "note": "Cisco's free online course on cybersecurity basics: protecting your own digital life and the threats companies face.",
       "image": "assets/images/cisco-introduction-to-cybersecurity.webp",
       "color": "#b5b5b5"
+    },
+    {
+      "name": "Apify",
+      "url": "https://apify.com/",
+      "group": "design",
+      "note": "A marketplace of thousands of ready-made tools for scraping web data and automating tasks, for you or your AI agents.",
+      "image": "assets/images/apify.webp",
+      "color": "#aa9d88"
     }
   ]
 }
