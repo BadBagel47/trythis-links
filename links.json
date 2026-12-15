@@ -303,6 +303,22 @@
       "note": "AI pixel art for games: animated characters, sprite sheets and environments, in the browser or as an Aseprite plugin.",
       "image": "assets/images/pixellab.webp",
       "color": "#9dcd65"
+    },
+    {
+      "name": "Inkling",
+      "url": "https://thinkingmachines.ai/inkling/",
+      "group": "design",
+      "note": "Thinking Machines' open-weight models that reason over text, images and audio, ready to fine-tune on Tinker.",
+      "image": "assets/images/inkling.webp",
+      "color": "#999999"
+    },
+    {
+      "name": "Ollama",
+      "url": "https://ollama.com/",
+      "group": "design",
+      "note": "Run open AI models on your own computer (macOS, Windows, Linux) or in the cloud, with prompts never stored.",
+      "image": "assets/images/ollama.webp",
+      "color": "#b8b8b8"
     }
   ]
 }
