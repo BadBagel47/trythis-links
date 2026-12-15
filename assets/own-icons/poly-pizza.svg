@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Own icon for Poly Pizza (the site's icon could not be fetched): a low-poly pizza slice -->
+  <!-- crust -->
+  <polygon points="6,14 58,14 54,22 10,22" fill="#c9762f"/>
+  <polygon points="6,14 32,10 58,14" fill="#e0913f"/>
+  <!-- cheese facets -->
+  <polygon points="10,22 32,22 21,38" fill="#ffd15c"/>
+  <polygon points="32,22 54,22 43,38" fill="#ffc53d"/>
+  <polygon points="32,22 21,38 43,38" fill="#ffdd7a"/>
+  <polygon points="21,38 43,38 32,56" fill="#ffcc4a"/>
+  <!-- pepperoni as hexagons -->
+  <polygon points="22,25.5 25,24 28,25.5 28,29 25,30.5 22,29" fill="#e2432f"/>
+  <polygon points="36,27.5 39,26 42,27.5 42,31 39,32.5 36,31" fill="#d63a28"/>
+  <polygon points="29,39.5 32,38 35,39.5 35,43 32,44.5 29,43" fill="#e2432f"/>
+</svg>

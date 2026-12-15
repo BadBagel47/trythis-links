@@ -10,7 +10,7 @@ A structured link page: hand-picked channels and sites in groups. During develop
 - `index.html`: the whole page (HTML, CSS and JS in one file, no build step, no dependencies)
 - `links.json`: all groups and links; the page renders from it. Add links here.
 - `assets/fonts/`: Inter, bundled locally with its OFL licence
-- `assets/images/`: card pictures. After adding links, run `python3 tools/fetch-images.py` (needs Pillow) to fetch them.
+- `assets/images/`: card pictures. After adding links, run `python3 tools/fetch-images.py` (needs Pillow) to fetch them. If a site's own icon cannot be fetched, draw an own SVG icon in `assets/own-icons/` and set it as the link's `icon` (decision 2026-12-15).
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og-image.jpg`: icons and share image (the share image is a screenshot of the page; retake it after big visual changes). The `og:` URLs point at GitHub Pages and must change if the page moves (F-002).
 - `save.html`: the quick-save bookmark page (F-003), published but not linked from the page
 - `tools/`: development tools, never published (`fetch-images.py`, `fetch-latest-videos.py`, `add-link-from-issue.py`)
