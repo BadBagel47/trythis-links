@@ -5,7 +5,8 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-_Inga körningar att föreslå just nu._
+- **A** – standardmodell, låg nivå – Grupperna på flera rader – väntar på svar
+  - D-035 – Alla grupper syns på dator och surfplatta; svepbar rad kvar på mobil
 
 Parkerat: F-002 (publicering på links.trythis.one), D-030 (produktidéer från designgranskningen)
 
@@ -27,7 +28,17 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Status:** Parkerad 2026-12-15 (ägarens besked). Tas upp igen bara om ägaren ber om det.
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
+### D-035 Grupperna på flera rader?
+- **Prioritet:** Medel
+- **Vad:** Ägarens fråga 2026-12-15. I dag ligger grupperna i en svepbar rad (B-011, för att det klistrade fältet inte skulle ta en tredjedel av mobilskärmen). På dator syns inte de sista grupperna utan att svepa.
+- **Förslag:** grupperna bryts på flera rader på skärmar bredare än 600 px (alla syns, fältet blir cirka två rader högt), men stannar som svepbar rad på mobil. Väntar på ägarens svar.
+
 ## Klart
+
+### F-034 Ta bort raden med antal länkar och senast uppdaterad
+- **Prioritet:** Medel
+- **Vad:** Ägarens önskemål 2026-12-15: raden "30 links in 7 groups · updated today" i sidhuvudet tas bort.
+- **Klar:** 2026-12-15. Raden och dess kod borttagna; delningsbilden omtagen.
 
 ### B-029 Poly Pizza saknar bild
 - **Prioritet:** Låg
