@@ -6,9 +6,7 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
 Prioriterat för: färdigställa det som väntar på svar
-- **A** – standardmodell, låg nivå – Spara miniatyrvalet – väntar på svar
-  - F-033 – Valet av videominiatyrer sparas till nästa besök
-- **B** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
+- **A** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
   - B-029 – Poly Pizza får en riktig bild (behöver ikonfil eller nätverksåtkomst)
 
 Idéer att ta ställning till: D-030 (produktidéer från designgranskningen).
@@ -37,13 +35,13 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Status:** Idéer, väntar på ägaren
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
+## Klart
+
 ### F-033 Inställning för att visa videominiatyrer
 - **Prioritet:** Medel
-- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`) – spara valet
 - **Vad:** Ägarens önskemål 2026-12-15: en inställning för att visa eller dölja miniatyrbilderna i videolänkarna, på som standard. Med miniatyrer av visas videon som en textrad (titel och ålder).
 - **Fråga:** ska valet sparas i besökarens webbläsare (localStorage) så att det gäller nästa besök också? Rör lagen om elektronisk kommunikation (lagring i användarens utrustning). Rekommendation: ja – lagringen behövs för en funktion besökaren själv valt, och inga uppgifter lämnar enheten; enligt PTS vägledning kräver sådan lagring normalt inget samtycke. Ingen juridisk bedömning.
-
-## Klart
+- **Klar:** 2026-12-15. Reglaget "Video thumbnails" bredvid sökrutan, på som standard; valet "av" sparas i webbläsaren (localStorage `trythis-links:thumbs`), "på" tar bort det sparade.
 
 ### D-032 Fyllnadstext på sidan
 - **Prioritet:** Låg

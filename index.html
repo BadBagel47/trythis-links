@@ -1017,11 +1017,22 @@
 
         // Setting: video thumbnails on (default) or off (F-033)
         const thumbsBtn = document.getElementById("thumbs");
-        const setThumbs = (on) => {
+        // The choice is remembered in this browser only (decision 2026-12-15); storage may be blocked, so fail quietly
+        const THUMBS_KEY = "trythis-links:thumbs";
+        const setThumbs = (on, save) => {
           thumbsBtn.setAttribute("aria-checked", String(on));
           document.documentElement.classList.toggle("no-thumbs", !on);
+          if (save) {
+            try {
+              if (on) localStorage.removeItem(THUMBS_KEY);
+              else localStorage.setItem(THUMBS_KEY, "off");
+            } catch {}
+          }
         };
-        thumbsBtn.addEventListener("click", () => setThumbs(thumbsBtn.getAttribute("aria-checked") !== "true"));
+        try {
+          if (localStorage.getItem(THUMBS_KEY) === "off") setThumbs(false, false);
+        } catch {}
+        thumbsBtn.addEventListener("click", () => setThumbs(thumbsBtn.getAttribute("aria-checked") !== "true", true));
         emptyGroups.addEventListener("click", (e) => {
           const b = e.target.closest("button[data-id]");
           if (!b) return;
