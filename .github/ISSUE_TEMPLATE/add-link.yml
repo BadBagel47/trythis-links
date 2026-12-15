@@ -30,6 +30,7 @@ body:
         - Animals & good news
         - Comedy
         - Tools & design
+        - Codes & ciphers
         - Game making
     validations:
       required: true

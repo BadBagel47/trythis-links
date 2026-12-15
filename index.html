@@ -88,6 +88,9 @@
       }
 
       .stick-sentinel { height: 1px; margin-bottom: -1px; }
+      button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      .chip span, .count, .stats b, .video-text small { font-variant-numeric: tabular-nums; }
+      .note, .lede, .shelf-head p { hyphens: auto; -webkit-hyphens: auto; }
       .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
       /* ---------- Header: a quiet night sky ---------- */
@@ -141,7 +144,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        min-height: 36px;
+        min-height: 44px;
         margin-left: -12px;
         padding: 0 14px 0 8px;
         border-radius: 999px;
@@ -151,7 +154,7 @@
         text-decoration: none;
         transition: background-color 0.15s, color 0.15s;
       }
-      .brand:hover { background: rgb(255 255 255 / 7%); color: var(--ink); }
+      @media (hover: hover) { .brand:hover { background: rgb(255 255 255 / 7%); color: var(--ink); } }
       .brand:active { background: rgb(255 255 255 / 13%); }
       .brand b { color: var(--ink); font-weight: 800; }
       .brand svg { width: 18px; height: 18px; }
@@ -190,7 +193,52 @@
       .stats .dot { width: 8px; height: 8px; border-radius: 50%; background: #7fe3b0; box-shadow: 0 0 0 4px rgb(127 227 176 / 16%), 0 0 12px #7fe3b0; }
       .stats .sep { opacity: 0.5; }
 
-      .search { position: relative; display: block; max-width: 400px; margin-top: 18px; }
+      .find { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+      .search { position: relative; display: block; flex: 1 1 260px; max-width: 400px; }
+
+      /* Setting: show or hide video thumbnails (F-033) */
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 16px 0 12px;
+        border: 1px solid rgb(255 255 255 / 22%);
+        border-radius: 999px;
+        background: rgb(10 17 34 / 72%);
+        color: var(--ink);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .track {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 18%);
+        transition: background-color 0.15s;
+      }
+      .knob {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        transition: translate 0.18s ease;
+      }
+      .toggle[aria-checked="true"] .track { background: var(--focus); }
+      .toggle[aria-checked="true"] .knob { translate: 16px 0; background: #06101f; }
+      .toggle:active { background: rgb(255 255 255 / 12%); }
+      @media (hover: hover) { .toggle:hover { border-color: rgb(255 255 255 / 36%); } }
+
+      /* Thumbnails off: the latest video becomes a text line at the top of the card */
+      .no-thumbs .card.media .thumb { display: none; }
+      .no-thumbs .card.media .video { padding: 14px 18px 0; border-radius: 20px 20px 0 0; }
+      .no-thumbs .card.media .video-text { padding: 0; }
       .search svg {
         position: absolute;
         left: 15px;
@@ -213,7 +261,7 @@
         font-size: 16px;
         transition: border-color 0.15s, background-color 0.15s;
       }
-      .search input:hover { border-color: rgb(255 255 255 / 24%); }
+      @media (hover: hover) { .search input:hover { border-color: rgb(255 255 255 / 24%); } }
       .search input::placeholder { color: #8a91a4; }
       /* Text fields keep a visible focus ring, in the project's colour */
       .search input:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; background: rgb(10 17 34 / 92%); }
@@ -287,7 +335,7 @@
       }
       .chip:focus-visible { outline-offset: -3px; } /* the swipeable row would clip an outer ring */
       .chip svg { width: 18px; height: 18px; margin-left: -2px; color: var(--g); }
-      .chip:hover { background: color-mix(in srgb, var(--g) 14%, transparent); border-color: color-mix(in srgb, var(--g) 45%, transparent); }
+      @media (hover: hover) { .chip:hover { background: color-mix(in srgb, var(--g) 14%, transparent); border-color: color-mix(in srgb, var(--g) 45%, transparent); } }
       .chip:active { background: color-mix(in srgb, var(--g) 26%, transparent); }
       .chip[aria-pressed="true"] { background: var(--g); border-color: var(--g); color: #06101f; }
       .chip[aria-pressed="true"] svg { color: inherit; }
@@ -365,9 +413,15 @@
         box-shadow: 0 1px 0 rgb(255 255 255 / 5%) inset;
         transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
       }
-      .card:hover, .card:focus-within {
+      .card:focus-within {
         border-color: color-mix(in srgb, var(--c) 85%, transparent);
         box-shadow: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 16px 44px -14px color-mix(in srgb, var(--c) 62%, transparent);
+      }
+      @media (hover: hover) {
+        .card:hover {
+          border-color: color-mix(in srgb, var(--c) 85%, transparent);
+          box-shadow: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 16px 44px -14px color-mix(in srgb, var(--c) 62%, transparent);
+        }
       }
       /* Pressed: the card dims its glow and tightens its border */
       .card:has(.card-main:active) { border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
@@ -429,8 +483,9 @@
         transition: opacity 0.18s ease, translate 0.18s ease;
       }
       .arrow svg { width: 15px; height: 15px; }
-      .card:hover .arrow, .card-main:focus-visible .arrow { opacity: 1; }
-      .card:has(.video:hover) .arrow { opacity: 0; }
+      .card-main:focus-visible .arrow { opacity: 1; }
+      @media (hover: hover) { .card:hover .arrow { opacity: 1; } }
+      @media (hover: hover) { .card:has(.video:hover) .arrow { opacity: 0; } }
       @media (hover: none) { .arrow, .card:hover .arrow { opacity: 0.55; background: none; } }
 
       .note:empty { display: none; }
@@ -465,7 +520,7 @@
         transition: background-color 0.15s, color 0.15s;
       }
       .play svg { width: 16px; height: 16px; margin-left: 2px; }
-      .video:hover .play { background: var(--c); color: #06101f; }
+      @media (hover: hover) { .video:hover .play { background: var(--c); color: #06101f; } }
       .video:active .thumb img { filter: brightness(0.8); }
       .video:active .play { background: #fff; color: #06101f; }
       .video-text { display: grid; gap: 3px; padding: 12px 8px 0; }
@@ -482,7 +537,7 @@
         overflow-wrap: anywhere;
         text-wrap: pretty;
       }
-      .video:hover .video-title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+      @media (hover: hover) { .video:hover .video-title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; } }
 
       .card.media .card-main { padding: 14px 18px 18px; }
       .card.media .card-main::before { height: 1px; margin-bottom: 2px; background: color-mix(in srgb, var(--c) 22%, transparent); content: ""; }
@@ -491,6 +546,8 @@
 
       /* A card that got a wide slot lays itself out sideways */
       @container card (min-width: 500px) {
+        .no-thumbs .card.media .card-body { flex-direction: column; }
+        .no-thumbs .card.media .video { flex: none; padding: 16px 22px 0; border-radius: 20px 20px 0 0; }
         .card.media .card-body { flex-direction: row; }
         .card.media .video { flex: 0 0 min(48%, 360px); padding: 12px 0 14px 12px; border-radius: 20px 12px 12px 20px; }
         .card.media .card-main { justify-content: center; padding: 18px 22px; }
@@ -528,13 +585,13 @@
         cursor: pointer;
         transition: background-color 0.15s, border-color 0.15s;
       }
-      .empty button:hover { background: rgb(255 255 255 / 9%); border-color: rgb(255 255 255 / 22%); }
+      @media (hover: hover) { .empty button:hover { background: rgb(255 255 255 / 9%); border-color: rgb(255 255 255 / 22%); } }
       .empty button:active { background: rgb(255 255 255 / 16%); }
 
       footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
       footer a { color: var(--ink); text-underline-offset: 3px; border-radius: 4px; }
-      footer a:hover { color: #fff; }
+      @media (hover: hover) { footer a:hover { color: #fff; } }
       footer a:active { color: var(--focus); }
 
       .js-error { margin-top: 36px; color: var(--muted); }
@@ -547,10 +604,10 @@
         /* Cards rise in once, staggered per group; the last one starts after 270 ms (B-022) */
         .intro .card { animation: rise 0.4s ease both; animation-delay: calc(min(var(--i, 0), 6) * 45ms); }
         .stars.twinkle { animation: twinkle 7s ease-in-out infinite alternate; }
-        .card:hover { transform: translateY(-3px); }
+        @media (hover: hover) { .card:hover { transform: translateY(-3px); } }
         .card:has(.card-main:active) { transform: scale(0.985); }
-        .card:hover .arrow { translate: 2px -2px; }
-        .video:hover .thumb img { scale: 1.04; }
+        @media (hover: hover) { .card:hover .arrow { translate: 2px -2px; } }
+        @media (hover: hover) { .video:hover .thumb img { scale: 1.04; } }
         .video:active .thumb { transform: scale(0.98); }
         .chip, .empty button, .brand { transition-property: background-color, border-color, color, transform; }
         .chip:active, .empty button:active, .brand:active { transform: scale(0.96); }
@@ -593,13 +650,19 @@
           <span><b>trythis</b>.one</span>
         </a>
         <h1>Things worth <em>your time</em></h1>
-        <p class="lede">A hand-picked list of channels and places on the internet that are worth a visit. Pick a group or search.</p>
+        <p class="lede">A hand-picked list of channels and places on the internet that are worth a visit.</p>
         <p class="stats" id="stats"></p>
+        <div class="find">
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-          <input id="q" type="search" placeholder="Search links" autocomplete="off" aria-label="Search links" aria-keyshortcuts="/" />
+          <input id="q" type="search" placeholder="Search links" autocomplete="off" enterkeyhint="search" aria-label="Search links" aria-keyshortcuts="/" />
           <kbd aria-hidden="true">/</kbd>
         </label>
+        <button type="button" class="toggle" id="thumbs" role="switch" aria-checked="true">
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          Video thumbnails
+        </button>
+        </div>
       </div>
     </header>
 
@@ -626,7 +689,6 @@
 
     <footer>
       <div class="wrap">
-        <span>Links open on the original site in a new tab.</span>
         <span>Part of <a href="https://trythis.one/">trythis.one</a></span>
       </div>
     </footer>
@@ -651,6 +713,7 @@
           smile: glyph('<circle cx="12" cy="12" r="9"/><path d="M8 13.5a4.2 4.2 0 008 0M9 9.2v.6M15 9.2v.6"/>'),
           pencil: glyph('<path d="M4 20l1.3-5L16.2 4.1a1.5 1.5 0 012.1 0l1.6 1.6a1.5 1.5 0 010 2.1L9 18.7 4 20zM14 6.3l3.7 3.7"/>'),
           gamepad: glyph('<rect x="2.5" y="7" width="19" height="10.5" rx="5.2"/><path d="M8 10.5v3.5M6.2 12.2h3.6M15.2 11.2h.01M17.7 13.4h.01"/>'),
+          key: glyph('<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>'),
           spark: glyph('<path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9zM18.5 16.5v4M16.5 18.5h4"/>'),
           all: glyph('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
         };
@@ -662,6 +725,7 @@
           comedy: { color: "#ffd45c", glyph: "smile" },
           design: { color: "#c3a6ff", glyph: "pencil" },
           games: { color: "#6fe0a0", glyph: "gamepad" },
+          codes: { color: "#ffa97a", glyph: "key" },
         };
         const SPARE_COLORS = ["#7fc4ff", "#ffa97a", "#b5e86b", "#f59bf0", "#8fe3ee"];
         const lookOf = (id) => {
@@ -701,7 +765,7 @@
 
         const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || "") ? c : "#9be4ee");
         const safeUrl = (u) => (/^https:\/\//i.test(u || "") ? u : "#");
-        const plural = (n, word) => `${n} ${n === 1 ? word : word + "s"}`;
+        const plural = (n, word) => `${n}\u00A0${n === 1 ? word : word + "s"}`;
 
         const platformOf = (url) => {
           try {
@@ -761,10 +825,10 @@
           if (Number.isNaN(days)) return "";
           if (days < 1) return "today";
           if (days === 1) return "yesterday";
-          if (days < 14) return `${days} days ago`;
-          if (days < 60) return `${Math.floor(days / 7)} weeks ago`;
-          if (days < 730) return `${Math.floor(days / 30)} months ago`;
-          return `${Math.floor(days / 365)} years ago`;
+          if (days < 14) return `${days}\u00A0days ago`;
+          if (days < 60) return `${Math.floor(days / 7)}\u00A0weeks ago`;
+          if (days < 730) return `${Math.floor(days / 30)}\u00A0months ago`;
+          return `${Math.floor(days / 365)}\u00A0years ago`;
         };
 
         // A channel's latest video is shown for about six months (F-020); after that the card goes compact
@@ -950,6 +1014,14 @@
           q.focus();
         });
         allGroups.addEventListener("click", () => setGroup("all"));
+
+        // Setting: video thumbnails on (default) or off (F-033)
+        const thumbsBtn = document.getElementById("thumbs");
+        const setThumbs = (on) => {
+          thumbsBtn.setAttribute("aria-checked", String(on));
+          document.documentElement.classList.toggle("no-thumbs", !on);
+        };
+        thumbsBtn.addEventListener("click", () => setThumbs(thumbsBtn.getAttribute("aria-checked") !== "true"));
         emptyGroups.addEventListener("click", (e) => {
           const b = e.target.closest("button[data-id]");
           if (!b) return;

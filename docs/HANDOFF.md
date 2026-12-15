@@ -28,6 +28,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - `.assetsignore`: det Cloudflare inte ska publicera (används först när F-002 tas upp igen)
 
 ## Beslut
+- **2026-12-15:** Webbgrunder från WEB.md v1.16 och borttagning av fyllnadstext (v1.17) godkända och genomförda (anpassningspunkt 1.1 och 1.2).
 - **2026-12-14:** Egen design (WEB.md punkt 9): sidan har redan en etablerad egen design i trythis.one-anda och använder inte den delade grunddesignen. Ändringar av delad design hanteras av trythis-design-sessionen.
 - **2026-12-09:** Designlyft enligt rekommendationerna: kanalkort med senaste videons bild överst i stort format (F-018); sidhuvud med stjärnfält och färgaccenter i trythis.one-anda men lugnare (F-015); raden med senaste video döljs när videon är äldre än ett halvår (F-020). Ägarens "Kör alla rek".
 - **2026-11-27:** Projektregel godkänd: länkar som ägaren skickar i chatten läggs in och publiceras direkt när de passar en befintlig grupp. Nya grupper och större ändringar går via körförslag. Står i `AGENTS.md`.
@@ -42,9 +43,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - **Kan föreslås:** tillåt `trythis.one` (och underdomänen) i molnmiljöns nätverk, så att agenten kan kontrollera den publicerade sidan.
 
 ## Väntande anpassning
-Från agentreglerna v1.15–v1.17 (2026-12-14). Godkänd av ägaren 2026-12-15 ("Kör A och anpassningen"), pågår:
-- 1.1 Webbgrunder från WEB.md v1.16: hovring bara med mus, ingen textmarkering vid långt tryck på knappar, sökfältets Enter-tangent märkt "search", siffror med jämn bredd och tal ihop med sin enhet ("25&nbsp;links"), avstavning i brödtext.
-- 1.2 Fyllnadstext (v1.17): ta bort "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten (D-032).
+_Inget._ (Anpassningen till v1.15–v1.17 genomförd 2026-12-15.)
 
 ## Läget nu
 - **2026-11-28–29: GitHub-kontot flaggades och är upplåst igen.** GitHubs automatiska spamskydd spärrade kontot, slumpade lösenordet och kopplade bort alla anslutna appar (Claude, Cloudflare, Codex, Copilot). Profil, repon och GitHub Pages svarade 404 utåt. Säkerhetsloggen visade inga tecken på intrång. Ägaren bytte lösenord och fick kontot granskat (ärende 5072714). 2026-11-29: kontot syns igen, repot oförändrat, sidan fungerar, Claude ansluten igen. Kvar: ägaren ansluter Cloudflare på nytt för trythis.one.
@@ -62,6 +61,7 @@ Från agentreglerna v1.15–v1.17 (2026-12-14). Godkänd av ägaren 2026-12-15 (
 ## Senaste ändringar
 | Datum | Agent | Vad |
 |---|---|---|
+| 2026-12-15 | Claude | F-031 gruppen Codes & ciphers, F-033 reglage för videominiatyrer, anpassning till regler v1.17 (webbgrunder, fyllnadstext). |
 | 2026-12-10 | Claude + Fable | Designlyft: B-011–B-027, F-015–F-024. B-029 väntar (Poly Pizza blockerar). |
 | 2026-12-07 | Claude | F-003 snabbspara-bokmärke och F-005 senaste videon per kanal. |
 | 2026-12-07 | Claude | F-010: gruppen Comedy med CrackerMilk. Sedan 11-27 även OpenBot, Tripo AI, OpenUI och CyberChef enligt regeln om direkt tillägg. |

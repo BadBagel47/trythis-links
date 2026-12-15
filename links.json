@@ -26,6 +26,11 @@
       "description": "Tools and references for making things, from sketches to voices."
     },
     {
+      "id": "codes",
+      "name": "Codes & ciphers",
+      "description": "Ciphers, hidden messages and the people who break them."
+    },
+    {
       "id": "games",
       "name": "Game making",
       "description": "Free art and assets for making your own games."
@@ -274,7 +279,7 @@
     {
       "name": "CyberChef",
       "url": "https://gchq.github.io/CyberChef/",
-      "group": "design",
+      "group": "codes",
       "note": "GCHQ's free \"Cyber Swiss Army Knife\": encode, decode, encrypt, hash and pick apart data right in your browser.",
       "color": "#7fd35b",
       "icon": "https://raw.githubusercontent.com/gchq/CyberChef/master/src/web/static/images/cyberchef-128x128.png",
@@ -319,6 +324,30 @@
       "note": "Run open AI models on your own computer (macOS, Windows, Linux) or in the cloud, with prompts never stored.",
       "image": "assets/images/ollama.webp",
       "color": "#b8b8b8"
+    },
+    {
+      "name": "Aperi'Solve",
+      "url": "https://www.aperisolve.com/",
+      "group": "codes",
+      "note": "Free online steganography analyser: pulls hidden layers, bits and files out of images with zsteg, steghide, binwalk and more.",
+      "image": "assets/images/aperi-solve.webp",
+      "color": "#e5524d"
+    },
+    {
+      "name": "Geocaching Toolbox",
+      "url": "https://www.geocachingtoolbox.com/",
+      "group": "codes",
+      "note": "Ciphers, coordinate converters and other puzzle tools geocachers use, all in one box.",
+      "image": "assets/images/geocaching-toolbox.webp",
+      "color": "#8cb980"
+    },
+    {
+      "name": "CIRG",
+      "url": "https://cirg.org/",
+      "group": "codes",
+      "note": "Leading cryptographers who review new attacks on encryption and advise on how to disclose and respond to them.",
+      "image": "assets/images/cirg.webp",
+      "color": "#999999"
     }
   ]
 }

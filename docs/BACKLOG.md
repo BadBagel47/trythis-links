@@ -5,9 +5,9 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-Prioriterat för: nytt innehåll först
-- **A** – standardmodell, låg nivå – Ny grupp Codes & ciphers
-  - F-031 – Ny grupp med CyberChef, Aperi'Solve, Geocaching Toolbox och CIRG
+Prioriterat för: färdigställa det som väntar på svar
+- **A** – standardmodell, låg nivå – Spara miniatyrvalet – väntar på svar
+  - F-033 – Valet av videominiatyrer sparas till nästa besök
 - **B** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
   - B-029 – Poly Pizza får en riktig bild (behöver ikonfil eller nätverksåtkomst)
 
@@ -37,28 +37,28 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Status:** Idéer, väntar på ägaren
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
+### F-033 Inställning för att visa videominiatyrer
+- **Prioritet:** Medel
+- **Status:** Byggd och publicerad 2026-12-15 (reglage "Video thumbnails" bredvid sökrutan, på som standard). Valet sparas inte mellan besök i väntan på svar på frågan nedan.
+- **Vad:** Ägarens önskemål 2026-12-15: en inställning för att visa eller dölja miniatyrbilderna i videolänkarna, på som standard. Med miniatyrer av visas videon som en textrad (titel och ålder).
+- **Fråga:** ska valet sparas i besökarens webbläsare (localStorage) så att det gäller nästa besök också? Rör lagen om elektronisk kommunikation (lagring i användarens utrustning). Rekommendation: ja – lagringen behövs för en funktion besökaren själv valt, och inga uppgifter lämnar enheten; enligt PTS vägledning kräver sådan lagring normalt inget samtycke. Ingen juridisk bedömning.
+
+## Klart
+
+### D-032 Fyllnadstext på sidan
+- **Prioritet:** Låg
+- **Vad:** Enligt regeln om fyllnadstext (v1.17) förklarar "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten det självklara. Förslag: ta bort båda. Väntar på ägarens ja (anpassningspunkt 1.2).
+- **Klar:** 2026-12-15. Båda meningarna borttagna (anpassningspunkt 1.2).
+
 ### F-031 Ny grupp för chiffer och kryptografi
 - **Prioritet:** Medel
-- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Ägaren skickade 2026-12-14 https://www.aperisolve.com/ och https://www.geocachingtoolbox.com/, och 2026-12-15 https://cirg.org/. De passar inte i någon grupp, och CyberChef ligger i dag lite fel i "Tools & design". Förslag (uppdaterat 2026-12-15): ny grupp "Codes & ciphers" (id `codes`, "Ciphers, hidden messages and the people who break them.") med:
   - CyberChef (flyttas hit)
   - Aperi'Solve: "Free online steganography analyser: pulls hidden layers, bits and files out of images with zsteg, steghide, binwalk and more."
   - Geocaching Toolbox: "Ciphers, coordinate converters and other puzzle tools geocachers use, all in one box."
   - CIRG (Cryptography Incident Review Group): "Leading cryptographers who review new attacks on encryption and advise on how to disclose and respond to them."
 - Grupplistan i snabbspara-formuläret uppdateras samtidigt.
-
-### D-032 Fyllnadstext på sidan
-- **Prioritet:** Låg
-- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Enligt regeln om fyllnadstext (v1.17) förklarar "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten det självklara. Förslag: ta bort båda. Väntar på ägarens ja (anpassningspunkt 1.2).
-
-### F-033 Inställning för att visa videominiatyrer
-- **Prioritet:** Medel
-- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`)
-- **Vad:** Ägarens önskemål 2026-12-15: en inställning för att visa eller dölja miniatyrbilderna i videolänkarna, på som standard. Med miniatyrer av visas videon som en textrad (titel och ålder).
-- **Fråga:** ska valet sparas i besökarens webbläsare (localStorage) så att det gäller nästa besök också? Rör lagen om elektronisk kommunikation (lagring i användarens utrustning). Rekommendation: ja – lagringen behövs för en funktion besökaren själv valt, och inga uppgifter lämnar enheten; enligt PTS vägledning kräver sådan lagring normalt inget samtycke. Ingen juridisk bedömning.
-
-## Klart
+- **Klar:** 2026-12-15. Gruppen "Codes & ciphers" (nyckelsymbol, orange) med CyberChef, Aperi'Solve, Geocaching Toolbox och CIRG; snabbspara-formulärets gruppval uppdaterat.
 
 ### F-024 Favicon, delningsbild och sidtitel
 - **Prioritet:** Medel
