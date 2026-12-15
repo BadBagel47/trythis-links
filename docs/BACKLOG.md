@@ -6,8 +6,8 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
 Prioriterat för: nytt innehåll först
-- **A** – standardmodell, låg nivå – Ny grupp Codes & puzzles
-  - F-031 – Ny grupp med CyberChef, Aperi'Solve och Geocaching Toolbox
+- **A** – standardmodell, låg nivå – Ny grupp Codes & ciphers
+  - F-031 – Ny grupp med CyberChef, Aperi'Solve, Geocaching Toolbox och CIRG
 - **B** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
   - B-029 – Poly Pizza får en riktig bild (behöver ikonfil eller nätverksåtkomst)
 
@@ -37,12 +37,13 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Status:** Idéer, väntar på ägaren
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
-### F-031 Ny grupp för kod- och pusselverktyg
+### F-031 Ny grupp för chiffer och kryptografi
 - **Prioritet:** Medel
-- **Vad:** Ägaren skickade 2026-12-14 https://www.aperisolve.com/ och https://www.geocachingtoolbox.com/. De passar inte i någon grupp, och CyberChef ligger i dag lite fel i "Tools & design". Förslag: ny grupp "Codes & puzzles" (id `puzzles`, "Ciphers, hidden messages and tools for cracking them.") med:
+- **Vad:** Ägaren skickade 2026-12-14 https://www.aperisolve.com/ och https://www.geocachingtoolbox.com/, och 2026-12-15 https://cirg.org/. De passar inte i någon grupp, och CyberChef ligger i dag lite fel i "Tools & design". Förslag (uppdaterat 2026-12-15): ny grupp "Codes & ciphers" (id `codes`, "Ciphers, hidden messages and the people who break them.") med:
   - CyberChef (flyttas hit)
   - Aperi'Solve: "Free online steganography analyser: pulls hidden layers, bits and files out of images with zsteg, steghide, binwalk and more."
   - Geocaching Toolbox: "Ciphers, coordinate converters and other puzzle tools geocachers use, all in one box."
+  - CIRG (Cryptography Incident Review Group): "Leading cryptographers who review new attacks on encryption and advise on how to disclose and respond to them."
 - Grupplistan i snabbspara-formuläret uppdateras samtidigt.
 
 ### D-032 Fyllnadstext på sidan
