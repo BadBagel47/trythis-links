@@ -39,7 +39,7 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 
 ### F-033 Inställning för att visa videominiatyrer
 - **Prioritet:** Medel
-- **Status:** Byggd och publicerad 2026-12-15 (reglage "Video thumbnails" bredvid sökrutan, på som standard). Valet sparas inte mellan besök i väntan på svar på frågan nedan.
+- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`) – spara valet
 - **Vad:** Ägarens önskemål 2026-12-15: en inställning för att visa eller dölja miniatyrbilderna i videolänkarna, på som standard. Med miniatyrer av visas videon som en textrad (titel och ålder).
 - **Fråga:** ska valet sparas i besökarens webbläsare (localStorage) så att det gäller nästa besök också? Rör lagen om elektronisk kommunikation (lagring i användarens utrustning). Rekommendation: ja – lagringen behövs för en funktion besökaren själv valt, och inga uppgifter lämnar enheten; enligt PTS vägledning kräver sådan lagring normalt inget samtycke. Ingen juridisk bedömning.
 

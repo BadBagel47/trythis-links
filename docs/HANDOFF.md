@@ -28,6 +28,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - `.assetsignore`: det Cloudflare inte ska publicera (används först när F-002 tas upp igen)
 
 ## Beslut
+- **2026-12-15:** Valet av videominiatyrer sparas i besökarens webbläsare (localStorage, nyckel `trythis-links:thumbs`). Ägarens ja efter info om lagen om elektronisk kommunikation; lagringen bedöms nödvändig för en funktion besökaren själv valt och inga uppgifter lämnar enheten (ingen juridisk bedömning).
 - **2026-12-15:** Webbgrunder från WEB.md v1.16 och borttagning av fyllnadstext (v1.17) godkända och genomförda (anpassningspunkt 1.1 och 1.2).
 - **2026-12-14:** Egen design (WEB.md punkt 9): sidan har redan en etablerad egen design i trythis.one-anda och använder inte den delade grunddesignen. Ändringar av delad design hanteras av trythis-design-sessionen.
 - **2026-12-09:** Designlyft enligt rekommendationerna: kanalkort med senaste videons bild överst i stort format (F-018); sidhuvud med stjärnfält och färgaccenter i trythis.one-anda men lugnare (F-015); raden med senaste video döljs när videon är äldre än ett halvår (F-020). Ägarens "Kör alla rek".
