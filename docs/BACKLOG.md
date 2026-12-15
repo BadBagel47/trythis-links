@@ -39,6 +39,7 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 
 ### F-031 Ny grupp för chiffer och kryptografi
 - **Prioritet:** Medel
+- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Ägaren skickade 2026-12-14 https://www.aperisolve.com/ och https://www.geocachingtoolbox.com/, och 2026-12-15 https://cirg.org/. De passar inte i någon grupp, och CyberChef ligger i dag lite fel i "Tools & design". Förslag (uppdaterat 2026-12-15): ny grupp "Codes & ciphers" (id `codes`, "Ciphers, hidden messages and the people who break them.") med:
   - CyberChef (flyttas hit)
   - Aperi'Solve: "Free online steganography analyser: pulls hidden layers, bits and files out of images with zsteg, steghide, binwalk and more."
@@ -48,7 +49,14 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 
 ### D-032 Fyllnadstext på sidan
 - **Prioritet:** Låg
+- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Enligt regeln om fyllnadstext (v1.17) förklarar "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten det självklara. Förslag: ta bort båda. Väntar på ägarens ja (anpassningspunkt 1.2).
+
+### F-033 Inställning för att visa videominiatyrer
+- **Prioritet:** Medel
+- **Pågår:** 2026-12-15 (Claude, gren `claude/laughing-keller-0r00gv`)
+- **Vad:** Ägarens önskemål 2026-12-15: en inställning för att visa eller dölja miniatyrbilderna i videolänkarna, på som standard. Med miniatyrer av visas videon som en textrad (titel och ålder).
+- **Fråga:** ska valet sparas i besökarens webbläsare (localStorage) så att det gäller nästa besök också? Rör lagen om elektronisk kommunikation (lagring i användarens utrustning). Rekommendation: ja – lagringen behövs för en funktion besökaren själv valt, och inga uppgifter lämnar enheten; enligt PTS vägledning kräver sådan lagring normalt inget samtycke. Ingen juridisk bedömning.
 
 ## Klart
 

@@ -42,7 +42,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - **Kan föreslås:** tillåt `trythis.one` (och underdomänen) i molnmiljöns nätverk, så att agenten kan kontrollera den publicerade sidan.
 
 ## Väntande anpassning
-Från agentreglerna v1.15–v1.17 (2026-12-14), väntar på ägarens ja:
+Från agentreglerna v1.15–v1.17 (2026-12-14). Godkänd av ägaren 2026-12-15 ("Kör A och anpassningen"), pågår:
 - 1.1 Webbgrunder från WEB.md v1.16: hovring bara med mus, ingen textmarkering vid långt tryck på knappar, sökfältets Enter-tangent märkt "search", siffror med jämn bredd och tal ihop med sin enhet ("25&nbsp;links"), avstavning i brödtext.
 - 1.2 Fyllnadstext (v1.17): ta bort "Pick a group or search." i ingressen och "Links open on the original site in a new tab." i sidfoten (D-032).
 
