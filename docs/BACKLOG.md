@@ -9,8 +9,7 @@ Prioriterat för: färdigställa det som väntar på svar
 - **A** – standardmodell, låg nivå – Poly Pizza-bild – väntar på svar
   - B-029 – Poly Pizza får en riktig bild (behöver ikonfil eller nätverksåtkomst)
 
-Idéer att ta ställning till: D-030 (produktidéer från designgranskningen).
-Parkerat: F-002 (publicering på links.trythis.one)
+Parkerat: F-002 (publicering på links.trythis.one), D-030 (produktidéer från designgranskningen)
 
 ## Öppet
 
@@ -32,7 +31,7 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 
 ### D-030 Produktidéer från designgranskningen (ägarens beslut)
 - **Prioritet:** Låg
-- **Status:** Idéer, väntar på ägaren
+- **Status:** Parkerad 2026-12-15 (ägarens besked). Tas upp igen bara om ägaren ber om det.
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
 ## Klart
