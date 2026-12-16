@@ -31,6 +31,11 @@
       "description": "Ciphers, hidden messages and the people who break them."
     },
     {
+      "id": "homelab",
+      "name": "Home servers",
+      "description": "Run your own cloud at home: photos, files, media and apps on a server you own."
+    },
+    {
       "id": "games",
       "name": "Game making",
       "description": "Free art and assets for making your own games."
@@ -375,6 +380,31 @@
       "note": "A marketplace of thousands of ready-made tools for scraping web data and automating tasks, for you or your AI agents.",
       "image": "assets/images/apify.webp",
       "color": "#aa9d88"
+    },
+    {
+      "name": "HexOS",
+      "url": "https://hexos.com/",
+      "group": "homelab",
+      "note": "A home server OS that makes self-hosting simple: photos, media, files, apps and smart home under your own roof.",
+      "image": "assets/images/hexos.webp",
+      "color": "#c042f0"
+    },
+    {
+      "name": "Umbrel",
+      "url": "https://umbrel.com/",
+      "group": "homelab",
+      "note": "A personal home cloud: umbrelOS runs 400+ self-hosted apps like Nextcloud, Jellyfin and local AI in one click.",
+      "image": "assets/images/umbrel.webp",
+      "color": "#5b59f2"
+    },
+    {
+      "name": "StartOS",
+      "url": "https://start9.com/software/startos",
+      "group": "homelab",
+      "note": "Free, open-source OS that turns any computer into a private server you run entirely from your browser.",
+      "icon": "https://start9.com/apple-touch-icon.png",
+      "image": "assets/images/startos.webp",
+      "color": "#b8b8b8"
     }
   ]
 }

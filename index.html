@@ -298,6 +298,31 @@
         padding-right: 36px;
       }
       .chips::-webkit-scrollbar { display: none; }
+      .chips-row { display: flex; align-items: flex-start; gap: 8px; }
+      .chips-row .chips { flex: 1; }
+
+      /* D-035: wider screens show every group, wrapped over several rows */
+      @media (min-width: 601px) {
+        .chips { flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+      }
+      /* Phones: one swipeable row, with an arrow that unfolds all groups */
+      .more {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgb(255 255 255 / 22%);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .more svg { width: 20px; height: 20px; transition: rotate 0.2s ease; }
+      .more[aria-expanded="true"] svg { rotate: 180deg; }
+      .more:active { background: rgb(255 255 255 / 16%); }
+      @media (min-width: 601px) { .more { display: none; } }
+      .chips.open { flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
 
       .chip {
         --g: #9be4ee;
@@ -651,7 +676,12 @@
     <div class="stick-sentinel" aria-hidden="true"></div>
     <nav class="controls" aria-label="Groups">
       <div class="wrap">
-        <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+        <div class="chips-row">
+          <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+          <button type="button" class="more" id="more-groups" aria-expanded="false" aria-controls="chips" aria-label="Show all groups">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
       </div>
     </nav>
     <p class="sr-only" id="status" role="status" aria-live="polite"></p>
@@ -696,6 +726,7 @@
           pencil: glyph('<path d="M4 20l1.3-5L16.2 4.1a1.5 1.5 0 012.1 0l1.6 1.6a1.5 1.5 0 010 2.1L9 18.7 4 20zM14 6.3l3.7 3.7"/>'),
           gamepad: glyph('<rect x="2.5" y="7" width="19" height="10.5" rx="5.2"/><path d="M8 10.5v3.5M6.2 12.2h3.6M15.2 11.2h.01M17.7 13.4h.01"/>'),
           key: glyph('<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>'),
+          server: glyph('<rect x="4" y="4" width="16" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.8"/><path d="M8 7.2h.01M8 16.7h.01M12 7.2h4M12 16.7h4"/>'),
           spark: glyph('<path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9zM18.5 16.5v4M16.5 18.5h4"/>'),
           all: glyph('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
         };
@@ -708,6 +739,7 @@
           design: { color: "#c3a6ff", glyph: "pencil" },
           games: { color: "#6fe0a0", glyph: "gamepad" },
           codes: { color: "#ffa97a", glyph: "key" },
+          homelab: { color: "#7fc4ff", glyph: "server" },
         };
         const SPARE_COLORS = ["#7fc4ff", "#ffa97a", "#b5e86b", "#f59bf0", "#8fe3ee"];
         const lookOf = (id) => {
@@ -968,7 +1000,10 @@
 
         chipsEl.addEventListener("click", (e) => {
           const b = e.target.closest(".chip");
-          if (b) setGroup(b.dataset.id);
+          if (!b) return;
+          // On phones, picking a group folds the unfolded list back into one row
+          if (chipsEl.classList.contains("open")) moreBtn.click();
+          setGroup(b.dataset.id);
         });
         q.addEventListener("input", filter);
         window.addEventListener("hashchange", () => {
@@ -982,6 +1017,16 @@
           q.focus();
         });
         allGroups.addEventListener("click", () => setGroup("all"));
+
+        // Phones: the arrow unfolds all groups over several rows, and folds them back
+        const moreBtn = document.getElementById("more-groups");
+        moreBtn.addEventListener("click", () => {
+          const open = moreBtn.getAttribute("aria-expanded") !== "true";
+          moreBtn.setAttribute("aria-expanded", String(open));
+          moreBtn.setAttribute("aria-label", open ? "Show groups in one row" : "Show all groups");
+          chipsEl.classList.toggle("open", open);
+          if (!open) chipsEl.scrollLeft = 0;
+        });
 
         // Setting: video thumbnails on (default) or off (F-033)
         const thumbsBtn = document.getElementById("thumbs");

@@ -5,11 +5,7 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-Prioriterat för: nytt innehåll först
-- **A** – standardmodell, låg nivå – Ny grupp Home servers
-  - F-036 – Ny grupp med HexOS, Umbrel och StartOS
-- **B** – standardmodell, låg nivå – Grupperna på flera rader – väntar på svar
-  - D-035 – Alla grupper syns på dator och surfplatta; svepbar rad kvar på mobil
+_Inga körningar att föreslå just nu._
 
 Parkerat: F-002 (publicering på links.trythis.one), D-030 (produktidéer från designgranskningen)
 
@@ -31,22 +27,22 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Status:** Parkerad 2026-12-15 (ägarens besked). Tas upp igen bara om ägaren ber om det.
 - **Vad:** "Fresh this week"-rad överst av senaste videorna; "New"-märke på nyligen tillagda länkar; sortering (kurerad, senast aktiv, A–Ö); en eller två "Start here"-favoriter per grupp som större kort; delningsknapp och direktlänk per länk (t.ex. `#astrum`); filter Videos/Tools; dela upp i två sidor (Watch / Make); "Surprise me"-knapp; om Comedy ska finnas med bara en länk.
 
+## Klart
+
 ### D-035 Grupperna på flera rader?
 - **Prioritet:** Medel
-- **Pågår:** 2026-12-16 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Ägarens fråga 2026-12-15. I dag ligger grupperna i en svepbar rad (B-011, för att det klistrade fältet inte skulle ta en tredjedel av mobilskärmen). På dator syns inte de sista grupperna utan att svepa.
 - **Förslag:** grupperna bryts på flera rader på skärmar bredare än 600 px (alla syns, fältet blir cirka två rader högt), men stannar som svepbar rad på mobil. Väntar på ägarens svar.
+- **Klar:** 2026-12-16. Grupperna bryts på flera rader på skärmar bredare än 600 px; på mobil svepbar rad med pilknapp som fäller ut alla grupper och fäller ihop dem igen när man väljer en.
 
 ### F-036 Ny grupp: hemmaservrar
 - **Prioritet:** Medel
-- **Pågår:** 2026-12-16 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Ägaren skickade 2026-12-16 tre operativsystem för hemmaservrar. Passar ingen befintlig grupp. Förslag: ny grupp "Home servers" (id `homelab`, "Run your own cloud at home: photos, files, media and apps on a server you own.") med:
   - https://hexos.com/ – HexOS: "A home server OS that makes self-hosting simple: photos, media, files, apps and smart home under your own roof."
   - https://umbrel.com/ – Umbrel: "A personal home cloud: umbrelOS runs 400+ self-hosted apps like Nextcloud, Jellyfin and local AI in one click."
   - https://start9.com/software/startos – StartOS: "Free, open-source OS that turns any computer into a private server you run entirely from your browser."
 - Grupplistan i snabbspara-formuläret uppdateras samtidigt.
-
-## Klart
+- **Klar:** 2026-12-16. Gruppen "Home servers" (serversymbol, ljusblå) med HexOS, Umbrel och StartOS; formulärets gruppval uppdaterat.
 
 ### F-034 Ta bort raden med antal länkar och senast uppdaterad
 - **Prioritet:** Medel

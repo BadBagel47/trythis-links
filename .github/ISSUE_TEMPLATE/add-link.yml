@@ -31,6 +31,7 @@ body:
         - Comedy
         - Tools & design
         - Codes & ciphers
+        - Home servers
         - Game making
     validations:
       required: true
