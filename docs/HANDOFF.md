@@ -3,7 +3,7 @@
 Läs den här först i varje ny session, oavsett agent. Skriv så att någon utan tillgång till chatten kan fortsätta.
 
 ## Agentregler och inventering
-- **Agentregler:** v1.17 (2026-12-14), anpassat 2026-12-14 (tidigare v1.14). Ändringar som kräver ägarens ja står under "Väntande anpassning".
+- **Agentregler:** v1.18, anpassat 2026-12-16 (tidigare v1.17). v1.18 (AR-052, Q-etiketter på alla frågor) kom från ett förslag från det här projektet och krävde inga ändringar i repot. Ändringar som kräver ägarens ja står under "Väntande anpassning".
 - **Inventory: 2026-11-26**
   - Repot var helt tomt: inga commits, inga grenar, inga PR och inga Issues. Ingen befintlig dokumentation, inget att anpassa.
   - Lagar och regler: inget ännu. Se över när innehållet är bestämt (t.ex. om sidan visar personuppgifter, bilder eller tredjepartstjänster).
