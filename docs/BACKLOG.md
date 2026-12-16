@@ -5,7 +5,10 @@ ID: `B-###` buggar · `F-###` funktioner · `D-###` planering/design. En gemensa
 ## Föreslagna körningar
 Ögonblicksbild, ersätts vid varje nytt förslag.
 
-- **A** – standardmodell, låg nivå – Grupperna på flera rader – väntar på svar
+Prioriterat för: nytt innehåll först
+- **A** – standardmodell, låg nivå – Ny grupp Home servers
+  - F-036 – Ny grupp med HexOS, Umbrel och StartOS
+- **B** – standardmodell, låg nivå – Grupperna på flera rader – väntar på svar
   - D-035 – Alla grupper syns på dator och surfplatta; svepbar rad kvar på mobil
 
 Parkerat: F-002 (publicering på links.trythis.one), D-030 (produktidéer från designgranskningen)
@@ -32,6 +35,14 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 - **Prioritet:** Medel
 - **Vad:** Ägarens fråga 2026-12-15. I dag ligger grupperna i en svepbar rad (B-011, för att det klistrade fältet inte skulle ta en tredjedel av mobilskärmen). På dator syns inte de sista grupperna utan att svepa.
 - **Förslag:** grupperna bryts på flera rader på skärmar bredare än 600 px (alla syns, fältet blir cirka två rader högt), men stannar som svepbar rad på mobil. Väntar på ägarens svar.
+
+### F-036 Ny grupp: hemmaservrar
+- **Prioritet:** Medel
+- **Vad:** Ägaren skickade 2026-12-16 tre operativsystem för hemmaservrar. Passar ingen befintlig grupp. Förslag: ny grupp "Home servers" (id `homelab`, "Run your own cloud at home: photos, files, media and apps on a server you own.") med:
+  - https://hexos.com/ – HexOS: "A home server OS that makes self-hosting simple: photos, media, files, apps and smart home under your own roof."
+  - https://umbrel.com/ – Umbrel: "A personal home cloud: umbrelOS runs 400+ self-hosted apps like Nextcloud, Jellyfin and local AI in one click."
+  - https://start9.com/software/startos – StartOS: "Free, open-source OS that turns any computer into a private server you run entirely from your browser."
+- Grupplistan i snabbspara-formuläret uppdateras samtidigt.
 
 ## Klart
 
