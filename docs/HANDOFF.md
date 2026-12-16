@@ -28,6 +28,7 @@ Läs den här först i varje ny session, oavsett agent. Skriv så att någon uta
 - `.assetsignore`: det Cloudflare inte ska publicera (används först när F-002 tas upp igen)
 
 ## Beslut
+- **2026-12-16:** Grupperna (D-035): på dator och surfplatta bryts de på flera rader; på mobil en svepbar rad med en pilknapp som fäller ut alla grupper på flera rader.
 - **2026-12-15:** När en länks riktiga ikon inte går att hämta ritar agenten en egen ikon (SVG i `assets/own-icons/`, satt som `icon` i `links.json`) i stället för initialer.
 - **2026-12-15:** Produktidéerna i D-030 är parkerade; tas inte upp igen förrän ägaren ber om det.
 - **2026-12-15:** Valet av videominiatyrer sparas i besökarens webbläsare (localStorage, nyckel `trythis-links:thumbs`). Ägarens ja efter info om lagen om elektronisk kommunikation; lagringen bedöms nödvändig för en funktion besökaren själv valt och inga uppgifter lämnar enheten (ingen juridisk bedömning).

@@ -33,11 +33,13 @@ Egen granskning plus en oberoende granskning av designmodellen Fable (skärmbild
 
 ### D-035 Grupperna på flera rader?
 - **Prioritet:** Medel
+- **Pågår:** 2026-12-16 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Ägarens fråga 2026-12-15. I dag ligger grupperna i en svepbar rad (B-011, för att det klistrade fältet inte skulle ta en tredjedel av mobilskärmen). På dator syns inte de sista grupperna utan att svepa.
 - **Förslag:** grupperna bryts på flera rader på skärmar bredare än 600 px (alla syns, fältet blir cirka två rader högt), men stannar som svepbar rad på mobil. Väntar på ägarens svar.
 
 ### F-036 Ny grupp: hemmaservrar
 - **Prioritet:** Medel
+- **Pågår:** 2026-12-16 (Claude, gren `claude/laughing-keller-0r00gv`)
 - **Vad:** Ägaren skickade 2026-12-16 tre operativsystem för hemmaservrar. Passar ingen befintlig grupp. Förslag: ny grupp "Home servers" (id `homelab`, "Run your own cloud at home: photos, files, media and apps on a server you own.") med:
   - https://hexos.com/ – HexOS: "A home server OS that makes self-hosting simple: photos, media, files, apps and smart home under your own roof."
   - https://umbrel.com/ – Umbrel: "A personal home cloud: umbrelOS runs 400+ self-hosted apps like Nextcloud, Jellyfin and local AI in one click."
