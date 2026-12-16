@@ -27,8 +27,8 @@
     },
     {
       "id": "codes",
-      "name": "Codes & ciphers",
-      "description": "Ciphers, hidden messages and the people who break them."
+      "name": "Codes & security",
+      "description": "Ciphers, hidden messages and learning how attackers think."
     },
     {
       "id": "homelab",
